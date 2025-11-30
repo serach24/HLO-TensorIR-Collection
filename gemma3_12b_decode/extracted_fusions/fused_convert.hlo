@@ -1,0 +1,25 @@
+HloModule fused_convert_module, entry_computation_layout={(bf16[1,1,8,2]{0,1,2,3}, bf16[8,2]{0,1}, bf16[8,4096,2]{0,1,2})->bf16[1,1,8,4096,2]{0,1,2,3,4}}
+
+ENTRY %fused_convert.clone (param_0.20312: bf16[1,1,8,2], param_1.20508: bf16[8,2], param_2.10422: bf16[8,4096,2]) -> bf16[1,1,8,4096,2] {
+  %param_2.10422 = bf16[8,4096,2]{0,1,2} parameter(2), metadata={scheduling_name="param_2.10422"}
+  %bitcast.2254.7 = bf16[1,1,8,4096,2]{0,1,2,3,4} bitcast(%param_2.10422), metadata={scheduling_name="bitcast.2254.7"}
+  %param_1.20508 = bf16[8,2]{0,1} parameter(1), metadata={scheduling_name="param_1.20508"}
+  %bitcast.167.9 = bf16[16]{0} bitcast(%param_1.20508), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/attn/reduce_max" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="bitcast.167.9"}
+  %broadcast.6722.9 = bf16[1,1,16,4096]{0,1,2,3} broadcast(%bitcast.167.9), dimensions={2}, metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/attn/sub" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="broadcast.6722.9"}
+  %bitcast.4794.7 = bf16[8,2,4096]{0,1,2} bitcast(%broadcast.6722.9), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/attn/sub" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="bitcast.4794.7"}
+  %transpose.1934.7 = bf16[8,4096,2]{0,1,2} transpose(%bitcast.4794.7), dimensions={0,2,1}, metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/attn/sub" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="transpose.1934.7"}
+  %bitcast.4795.7 = bf16[1,1,8,4096,2]{0,1,2,3,4} bitcast(%transpose.1934.7), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/attn/sub" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="bitcast.4795.7"}
+  %subtract.580.7 = bf16[1,1,8,4096,2]{0,1,2,3,4} subtract(%bitcast.2254.7, %bitcast.4795.7), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/attn/sub" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="subtract.580.7"}
+  %exponential.192.5 = bf16[1,1,8,4096,2]{0,1,2,3,4} exponential(%subtract.580.7), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/attn/exp" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="exponential.192.5"}
+  %convert.6434.4 = f32[1,1,8,4096,2]{0,1,2,3,4} convert(%exponential.192.5), metadata={scheduling_name="convert.6434.4"}
+  %param_0.20312 = bf16[1,1,8,2]{0,1,2,3} parameter(0), metadata={scheduling_name="param_0.20312"}
+  %bitcast.169.5 = bf16[16]{0} bitcast(%param_0.20312), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/attn/convert_element_type" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="bitcast.169.5"}
+  %broadcast.6723.5 = bf16[1,1,16,4096]{0,1,2,3} broadcast(%bitcast.169.5), dimensions={2}, metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/attn/div" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="broadcast.6723.5"}
+  %bitcast.4796.3 = bf16[8,2,4096]{0,1,2} bitcast(%broadcast.6723.5), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/attn/div" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="bitcast.4796.3"}
+  %transpose.1935.3 = bf16[8,4096,2]{0,1,2} transpose(%bitcast.4796.3), dimensions={0,2,1}, metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/attn/div" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="transpose.1935.3"}
+  %bitcast.4797.3 = bf16[1,1,8,4096,2]{0,1,2,3,4} bitcast(%transpose.1935.3), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/attn/div" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="bitcast.4797.3"}
+  %convert.6435.3 = f32[1,1,8,4096,2]{0,1,2,3,4} convert(%bitcast.4797.3), metadata={scheduling_name="convert.6435.3"}
+  %divide.1538.3 = f32[1,1,8,4096,2]{0,1,2,3,4} divide(%convert.6434.4, %convert.6435.3), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/attn/div" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="divide.1538.3"}
+  ROOT %convert.6436.1 = bf16[1,1,8,4096,2]{0,1,2,3,4} convert(%divide.1538.3), metadata={scheduling_name="convert.6436.1"}
+}
+

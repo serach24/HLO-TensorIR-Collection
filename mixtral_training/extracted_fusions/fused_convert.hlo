@@ -1,0 +1,11 @@
+HloModule fused_convert_module, entry_computation_layout={(s32[1,4096]{0,1})->bf16[1,4096,32000]{0,1,2}}
+
+ENTRY %fused_convert.clone (param_0.17999: s32[1,4096]) -> bf16[1,4096,32000] {
+  %param_0.17999 = s32[1,4096]{0,1} parameter(0), metadata={scheduling_name="param_0.17999"}
+  %bitcast.44985 = s32[4096]{0} bitcast(%param_0.17999), metadata={scheduling_name="bitcast.44985"}
+  %broadcast.5379.5 = s32[1,4096,32000]{0,1,2} broadcast(%bitcast.44985), dimensions={1}, metadata={scheduling_name="broadcast.5379.5"}
+  %iota.1615.3 = s32[1,4096,32000]{0,1,2} iota(), iota_dimension=2, metadata={scheduling_name="iota.1615.3"}
+  %compare.734.3 = pred[1,4096,32000]{0,1,2} compare(%broadcast.5379.5, %iota.1615.3), direction=EQ, metadata={scheduling_name="compare.734.3"}
+  ROOT %convert.8829.1 = bf16[1,4096,32000]{0,1,2} convert(%compare.734.3), metadata={scheduling_name="convert.8829.1"}
+}
+

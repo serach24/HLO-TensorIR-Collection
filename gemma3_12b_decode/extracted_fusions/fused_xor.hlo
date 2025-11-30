@@ -1,0 +1,13 @@
+HloModule fused_xor_module, entry_computation_layout={(u32[2]{0})->u32[]}
+
+ENTRY %fused_xor.clone (param_0.20828: u32[2]) -> u32[] {
+  %param_0.20828 = u32[2]{0} parameter(0), metadata={scheduling_name="param_0.20828"}
+  %slice.1186.2 = u32[1]{0} slice(%param_0.20828), slice={[0:1]}, metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(_threefry_split)/slice" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="slice.1186.2"}
+  %bitcast.2192.6 = u32[] bitcast(%slice.1186.2), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(_threefry_split)/slice" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="bitcast.2192.6"}
+  %slice.1187.2 = u32[1]{0} slice(%param_0.20828), slice={[1:2]}, metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(_threefry_split)/slice" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="slice.1187.2"}
+  %bitcast.2193.4 = u32[] bitcast(%slice.1187.2), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(_threefry_split)/slice" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="bitcast.2193.4"}
+  %xor.16.3 = u32[] xor(%bitcast.2192.6, %bitcast.2193.4), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(_threefry_split)/xor" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="xor.16.3"}
+  %constant_1163_1 = u32[] constant(466688986)
+  ROOT %xor.17.1 = u32[] xor(%xor.16.3, %constant_1163_1), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(_threefry_split)/xor" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="xor.17.1"}
+}
+

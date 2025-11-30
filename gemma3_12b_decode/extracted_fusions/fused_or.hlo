@@ -1,0 +1,9 @@
+HloModule fused_or_module, entry_computation_layout={(pred[1]{0}, pred[])->pred[1]{0}}
+
+ENTRY %fused_or.clone (param_0.1141: pred[1], param_1.1633: pred[]) -> pred[1] {
+  %param_0.1141 = pred[1]{0} parameter(0), metadata={scheduling_name="param_0.1141"}
+  %param_1.1633 = pred[] parameter(1), metadata={scheduling_name="param_1.1633"}
+  %bitcast.7637.1 = pred[1]{0} bitcast(%param_1.1633), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(_in1d)/reduce_or" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="bitcast.7637.1"}
+  ROOT %or.13.1 = pred[1]{0} or(%param_0.1141, %bitcast.7637.1), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/or" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="or.13.1"}
+}
+

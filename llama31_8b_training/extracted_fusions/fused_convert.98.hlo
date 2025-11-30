@@ -1,0 +1,32 @@
+HloModule fused_convert.98_module, entry_computation_layout={(f32[128]{0}, f32[1,2,8192,128]{0,1,2,3}, f32[1,2,8192,128]{0,1,2,3}, pred[128]{0}, bf16[16384,1024]{0,1})->bf16[2,8192,8,128]{0,1,2,3}}
+
+ENTRY %fused_convert.98.clone (param_0.18157: f32[128], param_1.19718: f32[1,2,8192,128], param_2.9066: f32[1,2,8192,128], param_3.11197: pred[128], param_4.7083: bf16[16384,1024]) -> bf16[2,8192,8,128] {
+  %param_4.7083 = bf16[16384,1024]{0,1} parameter(4), metadata={scheduling_name="param_4.7083"}
+  %reduce_precision.411.1 = bf16[16384,1024]{0,1} reduce-precision(%param_4.7083), exponent_bits=8, mantissa_bits=7, metadata={scheduling_name="reduce_precision.411.1"}
+  %bitcast.483.9 = bf16[2,8192,8,128]{0,1,2,3} bitcast(%reduce_precision.411.1), metadata={scheduling_name="bitcast.483.9"}
+  %convert_element_type.1852.5 = f32[2,8192,8,128]{0,1,2,3} convert(%bitcast.483.9), metadata={scheduling_name="convert_element_type.1852.5"}
+  %param_2.9066 = f32[1,2,8192,128]{0,1,2,3} parameter(2), metadata={scheduling_name="param_2.9066"}
+  %bitcast.6.260 = f32[2,8192,128]{0,1,2} bitcast(%param_2.9066), metadata={scheduling_name="bitcast.6.260"}
+  %mul.1655.67 = f32[2,8192,8,128]{0,1,2,3} broadcast(%bitcast.6.260), dimensions={0,1,3}, metadata={scheduling_name="mul.1655.67"}
+  %mul.2875.3 = f32[2,8192,8,128]{0,1,2,3} multiply(%convert_element_type.1852.5, %mul.1655.67), metadata={scheduling_name="mul.2875.3"}
+  %param_3.11197 = pred[128]{0} parameter(3), metadata={scheduling_name="param_3.11197"}
+  %reshape.7639.130 = pred[2,8192,8,128]{0,1,2,3} broadcast(%param_3.11197), dimensions={3}, metadata={scheduling_name="reshape.7639.130"}
+  %slice.294.5 = bf16[2,8192,8,127]{0,1,2,3} slice(%bitcast.483.9), slice={[0:2], [0:8192], [0:8], [1:128]}, metadata={scheduling_name="slice.294.5"}
+  %slice.295.3 = bf16[2,8192,8,1]{0,1,2,3} slice(%bitcast.483.9), slice={[0:2], [0:8192], [0:8], [0:1]}, metadata={scheduling_name="slice.295.3"}
+  %concatenate.189.3 = bf16[2,8192,8,128]{0,1,2,3} concatenate(%slice.294.5, %slice.295.3), dimensions={3}, metadata={scheduling_name="concatenate.189.3"}
+  %slice.296.3 = bf16[2,8192,8,1]{0,1,2,3} slice(%bitcast.483.9), slice={[0:2], [0:8192], [0:8], [127:128]}, metadata={scheduling_name="slice.296.3"}
+  %slice.297.3 = bf16[2,8192,8,127]{0,1,2,3} slice(%bitcast.483.9), slice={[0:2], [0:8192], [0:8], [0:127]}, metadata={scheduling_name="slice.297.3"}
+  %concatenate.190.3 = bf16[2,8192,8,128]{0,1,2,3} concatenate(%slice.296.3, %slice.297.3), dimensions={3}, metadata={scheduling_name="concatenate.190.3"}
+  %select_n.1715.3 = bf16[2,8192,8,128]{0,1,2,3} select(%reshape.7639.130, %concatenate.189.3, %concatenate.190.3), metadata={scheduling_name="select_n.1715.3"}
+  %convert_element_type.1857.5 = f32[2,8192,8,128]{0,1,2,3} convert(%select_n.1715.3), metadata={scheduling_name="convert_element_type.1857.5"}
+  %param_1.19718 = f32[1,2,8192,128]{0,1,2,3} parameter(1), metadata={scheduling_name="param_1.19718"}
+  %bitcast.7.262 = f32[2,8192,128]{0,1,2} bitcast(%param_1.19718), metadata={scheduling_name="bitcast.7.262"}
+  %mul.1658.69 = f32[2,8192,8,128]{0,1,2,3} broadcast(%bitcast.7.262), dimensions={0,1,3}, metadata={scheduling_name="mul.1658.69"}
+  %mul.2886.5 = f32[2,8192,8,128]{0,1,2,3} multiply(%convert_element_type.1857.5, %mul.1658.69), metadata={scheduling_name="mul.2886.5"}
+  %param_0.18157 = f32[128]{0} parameter(0), metadata={scheduling_name="param_0.18157"}
+  %mul.1660.34 = f32[2,8192,8,128]{0,1,2,3} broadcast(%param_0.18157), dimensions={3}, metadata={scheduling_name="mul.1660.34"}
+  %mul.2888.3 = f32[2,8192,8,128]{0,1,2,3} multiply(%mul.2886.5, %mul.1660.34), metadata={scheduling_name="mul.2888.3"}
+  %add.2375.1 = f32[2,8192,8,128]{0,1,2,3} add(%mul.2875.3, %mul.2888.3), metadata={scheduling_name="add.2375.1"}
+  ROOT %convert_element_type.1859.1 = bf16[2,8192,8,128]{0,1,2,3} convert(%add.2375.1), metadata={scheduling_name="convert_element_type.1859.1"}
+}
+

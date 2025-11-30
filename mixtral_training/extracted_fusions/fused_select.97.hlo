@@ -1,0 +1,19 @@
+HloModule fused_select.97_module, entry_computation_layout={(s32[], s32[1,4096]{0,1})->f32[1,4096]{0,1}}
+
+ENTRY %fused_select.97.clone (param_0.52875: s32[], param_1.59643: s32[1,4096]) -> f32[1,4096] {
+  %param_1.59643 = s32[1,4096]{0,1} parameter(1), metadata={scheduling_name="param_1.59643"}
+  %constant_3783_616 = s32[] constant(0)
+  %broadcast.7195.5 = s32[1,4096]{0,1} broadcast(%constant_3783_616), dimensions={}, metadata={scheduling_name="broadcast.7195.5"}
+  %compare.1876.5 = pred[1,4096]{0,1} compare(%param_1.59643, %broadcast.7195.5), direction=NE, metadata={scheduling_name="compare.1876.5"}
+  %constant_3781_4 = f32[] constant(1)
+  %param_0.52875 = s32[] parameter(0), metadata={scheduling_name="param_0.52875"}
+  %convert.1397.3 = f32[] convert(%param_0.52875), metadata={scheduling_name="convert.1397.3"}
+  %constant_9509_2 = f32[] constant(1e-08)
+  %add.3384.3 = f32[] add(%convert.1397.3, %constant_9509_2), metadata={scheduling_name="add.3384.3"}
+  %divide.673.1 = f32[] divide(%constant_3781_4, %add.3384.3), metadata={scheduling_name="divide.673.1"}
+  %broadcast.7197.1 = f32[1,4096]{0,1} broadcast(%divide.673.1), dimensions={}, metadata={scheduling_name="broadcast.7197.1"}
+  %constant_3956_96 = f32[] constant(0)
+  %broadcast.7199.1 = f32[1,4096]{0,1} broadcast(%constant_3956_96), dimensions={}, metadata={scheduling_name="broadcast.7199.1"}
+  ROOT %select.1094.1 = f32[1,4096]{0,1} select(%compare.1876.5, %broadcast.7197.1, %broadcast.7199.1), metadata={scheduling_name="select.1094.1"}
+}
+

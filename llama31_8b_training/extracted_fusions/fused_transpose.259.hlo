@@ -1,0 +1,8 @@
+HloModule fused_transpose.259_module, entry_computation_layout={(f32[14336,512]{0,1})->bf16[512,14336]{0,1}}
+
+ENTRY %fused_transpose.259.clone (param_0.23821: f32[14336,512]) -> bf16[512,14336] {
+  %param_0.23821 = f32[14336,512]{0,1} parameter(0), metadata={scheduling_name="param_0.23821"}
+  %convert.513.1 = bf16[14336,512]{0,1} convert(%param_0.23821), metadata={scheduling_name="convert.513.1"}
+  ROOT %transpose.1993.1 = bf16[512,14336]{0,1} transpose(%convert.513.1), dimensions={1,0}, metadata={scheduling_name="transpose.1993.1"}
+}
+

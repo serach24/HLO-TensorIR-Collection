@@ -1,0 +1,10 @@
+HloModule fused_add.99_module, entry_computation_layout={(s32[1]{0}, pred[1]{0})->s32[1]{0}}
+
+ENTRY %fused_add.99.clone (param_0.19807: s32[1], param_1.19705: pred[1]) -> s32[1] {
+  %param_0.19807 = s32[1]{0} parameter(0), metadata={scheduling_name="param_0.19807"}
+  %param_1.19705 = pred[1]{0} parameter(1), metadata={scheduling_name="param_1.19705"}
+  %not.2.1 = pred[1]{0} not(%param_1.19705), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/not" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="not.2.1"}
+  %convert.4392.1 = s32[1]{0} convert(%not.2.1), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/convert_element_type" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="convert.4392.1"}
+  ROOT %add.3922.1 = s32[1]{0} add(%param_0.19807, %convert.4392.1), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/add" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="add.3922.1"}
+}
+

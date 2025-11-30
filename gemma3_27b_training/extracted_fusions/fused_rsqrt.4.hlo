@@ -1,0 +1,14 @@
+HloModule fused_rsqrt.4_module, entry_computation_layout={(f32[16,8192]{1,0})->f32[1,16,8192]{2,1,0}}
+
+ENTRY %fused_rsqrt.4.clone (param_0.949: f32[16,8192]) -> f32[1,16,8192] {
+  %param_0.949 = f32[16,8192]{1,0} parameter(0), metadata={scheduling_name="param_0.949"}
+  %constant_45_2 = f32[] constant(0.000186011908)
+  %broadcast.302.28 = f32[16,8192]{1,0} broadcast(%constant_45_2), dimensions={}, metadata={scheduling_name="broadcast.302.28"}
+  %multiply.206.7 = f32[16,8192]{1,0} multiply(%param_0.949, %broadcast.302.28), metadata={op_name="jit(train_step)/jit(main)/transpose(jvp(Transformer))/decoder/while/body/checkpoint/rematted_computation/layers/pre_self_attention_norm/div" source_file="/opt/maxtext/MaxText/layers/normalizations.py" source_line=42 scheduling_name="multiply.206.7"}
+  %constant_14_6 = f32[] constant(1e-06)
+  %broadcast.397.20 = f32[16,8192]{1,0} broadcast(%constant_14_6), dimensions={}, metadata={scheduling_name="broadcast.397.20"}
+  %add.59.5 = f32[16,8192]{1,0} add(%multiply.206.7, %broadcast.397.20), metadata={op_name="jit(train_step)/jit(main)/transpose(jvp(Transformer))/decoder/while/body/checkpoint/rematted_computation/layers/pre_self_attention_norm/add" source_file="/opt/maxtext/MaxText/layers/normalizations.py" source_line=43 scheduling_name="add.59.5"}
+  %bitcast.138.1 = f32[1,16,8192]{2,1,0} bitcast(%add.59.5), metadata={scheduling_name="bitcast.138.1"}
+  ROOT %rsqrt.24.1 = f32[1,16,8192]{2,1,0} rsqrt(%bitcast.138.1), metadata={op_name="jit(train_step)/jit(main)/transpose(jvp(Transformer))/decoder/while/body/checkpoint/rematted_computation/layers/pre_self_attention_norm/rsqrt" source_file="/opt/maxtext/MaxText/layers/normalizations.py" source_line=43 scheduling_name="rsqrt.24.1"}
+}
+

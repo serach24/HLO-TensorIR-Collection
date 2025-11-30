@@ -1,0 +1,14 @@
+HloModule fused_select.96_module, entry_computation_layout={(bf16[512,32000]{0,1}, f32[], pred[])->bf16[512,32000]{0,1}}
+
+ENTRY %fused_select.96.clone (param_0.26727: bf16[512,32000], param_1.27589: f32[], param_2.8811: pred[]) -> bf16[512,32000] {
+  %param_2.8811 = pred[] parameter(2), metadata={scheduling_name="param_2.8811"}
+  %broadcast.12026.1 = pred[512,32000]{0,1} broadcast(%param_2.8811), dimensions={}, metadata={scheduling_name="broadcast.12026.1"}
+  %param_0.26727 = bf16[512,32000]{0,1} parameter(0), metadata={scheduling_name="param_0.26727"}
+  %convert.8705.3 = f32[512,32000]{0,1} convert(%param_0.26727), metadata={scheduling_name="convert.8705.3"}
+  %param_1.27589 = f32[] parameter(1), metadata={scheduling_name="param_1.27589"}
+  %broadcast.6129.8 = f32[512,32000]{0,1} broadcast(%param_1.27589), dimensions={}, metadata={scheduling_name="broadcast.6129.8"}
+  %divide.2045.5 = f32[512,32000]{0,1} divide(%convert.8705.3, %broadcast.6129.8), metadata={scheduling_name="divide.2045.5"}
+  %convert.8707.3 = bf16[512,32000]{0,1} convert(%divide.2045.5), metadata={scheduling_name="convert.8707.3"}
+  ROOT %select.2910.1 = bf16[512,32000]{0,1} select(%broadcast.12026.1, %param_0.26727, %convert.8707.3), metadata={scheduling_name="select.2910.1"}
+}
+

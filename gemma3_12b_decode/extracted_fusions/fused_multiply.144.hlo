@@ -1,0 +1,38 @@
+HloModule fused_multiply.144_module, entry_computation_layout={(bf16[262144,3840]{0,1}, bf16[3840]{0}, s32[1]{0}, f32[])->bf16[1,1,3840]{0,1,2}}
+
+ENTRY %fused_multiply.144.clone (param_0.13545: bf16[262144,3840], param_1.20685: bf16[3840], param_2.10821: s32[1], param_3.7284: f32[]) -> bf16[1,1,3840] {
+  %param_0.13545 = bf16[262144,3840]{0,1} parameter(0), metadata={scheduling_name="param_0.13545"}
+  %param_2.10821 = s32[1]{0} parameter(2), metadata={scheduling_name="param_2.10821"}
+  %bitcast.133.13 = s32[1,1]{0,1} bitcast(%param_2.10821), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/broadcast_in_dim" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="bitcast.133.13"}
+  %constant_1035_2 = s32[1,1]{0,1} constant({ {0} })
+  %compare.1398.3 = pred[1,1]{0,1} compare(%bitcast.133.13, %constant_1035_2), direction=LT, metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/Gemma3_12B._encode_and_get_inputs/embedder.encode/lt" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="compare.1398.3"}
+  %constant_1036_2 = s32[1,1]{0,1} constant({ {262144} })
+  %add.2646.3 = s32[1,1]{0,1} add(%bitcast.133.13, %constant_1036_2), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/Gemma3_12B._encode_and_get_inputs/embedder.encode/add" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="add.2646.3"}
+  %select.797.5 = s32[1,1]{0,1} select(%compare.1398.3, %add.2646.3, %bitcast.133.13), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/Gemma3_12B._encode_and_get_inputs/embedder.encode/select_n" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="select.797.5"}
+  %bitcast.134.7 = s32[] bitcast(%select.797.5), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/Gemma3_12B._encode_and_get_inputs/embedder.encode/select_n" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="bitcast.134.7"}
+  %constant_1041_80 = s32[] constant(0)
+  %dynamic-slice.9.7 = bf16[1,3840]{0,1} dynamic-slice(%param_0.13545, %bitcast.134.7, %constant_1041_80), dynamic_slice_sizes={1,3840}, metadata={scheduling_name="dynamic-slice.9.7"}
+  %param_3.7284 = f32[] parameter(3), metadata={scheduling_name="param_3.7284"}
+  %bitcast.7151.15 = f32[1,1]{0,1} bitcast(%param_3.7284), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/pre_attention_norm/reduce_sum" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="bitcast.7151.15"}
+  %constant_1628_1 = f32[1,1]{0,1} constant({ {0.00026041668} })
+  %multiply.6390.15 = f32[1,1]{0,1} multiply(%bitcast.7151.15, %constant_1628_1), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/pre_attention_norm/div" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="multiply.6390.15"}
+  %convert.4637.13 = bf16[1,1]{0,1} convert(%multiply.6390.15), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/pre_attention_norm/convert_element_type" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="convert.4637.13"}
+  %constant_2455_1 = bf16[1,1]{0,1} constant({ {9.984e-07} })
+  %add.4361.11 = bf16[1,1]{0,1} add(%convert.4637.13, %constant_2455_1), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/pre_attention_norm/add" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="add.4361.11"}
+  %convert.6428.9 = f32[1,1]{0,1} convert(%add.4361.11), metadata={scheduling_name="convert.6428.9"}
+  %rsqrt.867.7 = f32[1,1]{0,1} rsqrt(%convert.6428.9), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/pre_attention_norm/rsqrt" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="rsqrt.867.7"}
+  %convert.6429.5 = bf16[1,1]{0,1} convert(%rsqrt.867.7), metadata={scheduling_name="convert.6429.5"}
+  %constant_2768_1 = bf16[1,1]{0,1} constant({ {62} })
+  %multiply.6990.3 = bf16[1,1]{0,1} multiply(%convert.6429.5, %constant_2768_1), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/pre_attention_norm/mul" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="multiply.6990.3"}
+  %bitcast.136.3 = bf16[] bitcast(%multiply.6990.3), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/pre_attention_norm/mul" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="bitcast.136.3"}
+  %broadcast.8784.3 = bf16[1,3840]{0,1} broadcast(%bitcast.136.3), dimensions={}, metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/pre_attention_norm/mul" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="broadcast.8784.3"}
+  %multiply.6891.3 = bf16[1,3840]{0,1} multiply(%dynamic-slice.9.7, %broadcast.8784.3), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/pre_attention_norm/mul" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="multiply.6891.3"}
+  %bitcast.137.1 = bf16[1,1,3840]{0,1,2} bitcast(%multiply.6891.3), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/pre_attention_norm/mul" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="bitcast.137.1"}
+  %param_1.20685 = bf16[3840]{0} parameter(1), metadata={scheduling_name="param_1.20685"}
+  %constant_1040_51 = bf16[] constant(1)
+  %broadcast.8280.771 = bf16[3840]{0} broadcast(%constant_1040_51), dimensions={}, metadata={scheduling_name="broadcast.8280.771"}
+  %add.3969.3 = bf16[3840]{0} add(%param_1.20685, %broadcast.8280.771), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/pre_attention_norm/add" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="add.3969.3"}
+  %bitcast.138.1 = bf16[1,1,3840]{0,1,2} bitcast(%add.3969.3), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/pre_attention_norm/add" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="bitcast.138.1"}
+  ROOT %multiply.3873.1 = bf16[1,1,3840]{0,1,2} multiply(%bitcast.137.1, %bitcast.138.1), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/pre_attention_norm/mul" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="multiply.3873.1"}
+}
+

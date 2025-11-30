@@ -1,0 +1,13 @@
+HloModule fused_exponential_reduce.clone.clone.clone_module, entry_computation_layout={(f32[131072]{0}, bf16[131072,262144]{1,0})->f32[16,8192,262144]{2,1,0}}
+
+ENTRY %fused_exponential_reduce.clone.clone.clone.clone (param_0.2155: f32[131072], param_1.2502: bf16[131072,262144]) -> f32[16,8192,262144] {
+  %param_1.2502 = bf16[131072,262144]{1,0} parameter(1), metadata={scheduling_name="param_1.2481"}
+  %convert.164.4.clone.4 = f32[131072,262144]{1,0} convert(%param_1.2502), metadata={op_name="jit(train_step)/jit(main)/jvp(Transformer)/decoder/convert_element_type" source_file="/opt/maxtext/MaxText/layers/models.py" source_line=647 scheduling_name="convert.164.4.clone.1"}
+  %bitcast.126.3.clone.4 = f32[16,8192,262144]{2,1,0} bitcast(%convert.164.4.clone.4), metadata={op_name="jit(train_step)/jit(main)/jvp(Transformer)/decoder/convert_element_type" source_file="/opt/maxtext/MaxText/layers/models.py" source_line=647 scheduling_name="bitcast.126.3.clone.1"}
+  %param_0.2155 = f32[131072]{0} parameter(0), metadata={scheduling_name="param_0.2108"}
+  %bitcast.127.5.clone.4 = f32[16,8192]{1,0} bitcast(%param_0.2155), metadata={op_name="jit(train_step)/jit(main)/reduce_max" source_file="/opt/maxtext/MaxText/max_utils.py" source_line=593 scheduling_name="bitcast.127.5.clone.1"}
+  %broadcast.675.5.clone.4 = f32[16,8192,262144]{2,1,0} broadcast(%bitcast.127.5.clone.4), dimensions={0,1}, metadata={op_name="jit(train_step)/jit(main)/sub" source_file="/opt/maxtext/MaxText/max_utils.py" source_line=594 scheduling_name="broadcast.675.5.clone.1"}
+  %subtract.676.3.clone.4 = f32[16,8192,262144]{2,1,0} subtract(%bitcast.126.3.clone.4, %broadcast.675.5.clone.4), metadata={op_name="jit(train_step)/jit(main)/sub" source_file="/opt/maxtext/MaxText/max_utils.py" source_line=594 scheduling_name="subtract.676.3.clone.1"}
+  ROOT %exponential.677.1.clone.4 = f32[16,8192,262144]{2,1,0} exponential(%subtract.676.3.clone.4), metadata={op_name="jit(train_step)/jit(main)/exp" source_file="/opt/maxtext/MaxText/max_utils.py" source_line=595 scheduling_name="exponential.677.1.clone.1"}
+}
+

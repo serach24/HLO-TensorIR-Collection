@@ -1,0 +1,9 @@
+HloModule fused_slice.47_module, entry_computation_layout={(bf16[2,2048,11]{0,1,2})->bf16[1,1,11,8,256]{0,1,2,3,4}}
+
+ENTRY %fused_slice.47.clone (param_0.13403: bf16[2,2048,11]) -> bf16[1,1,11,8,256] {
+  %param_0.13403 = bf16[2,2048,11]{0,1,2} parameter(0), metadata={scheduling_name="param_0.13403"}
+  %transpose.1154.1 = bf16[2,11,2048]{0,1,2} transpose(%param_0.13403), dimensions={0,2,1}, metadata={op_name="jit(__call__)/jit(main)/Gemma3_12B/layer_0/attn/kv_einsum/BSD,CKDH->CBSKH/dot_general" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="transpose.1154.1"}
+  %bitcast.5038.2 = bf16[2,1,11,8,256]{0,1,2,3,4} bitcast(%transpose.1154.1), metadata={op_name="jit(__call__)/jit(main)/Gemma3_12B/layer_0/attn/kv_einsum/BSD,CKDH->CBSKH/dot_general" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="bitcast.5038.2"}
+  ROOT %slice.804.1 = bf16[1,1,11,8,256]{0,1,2,3,4} slice(%bitcast.5038.2), slice={[1:2], [0:1], [0:11], [0:8], [0:256]}, metadata={op_name="jit(__call__)/jit(main)/Gemma3_12B/layer_0/attn/slice" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="slice.804.1"}
+}
+

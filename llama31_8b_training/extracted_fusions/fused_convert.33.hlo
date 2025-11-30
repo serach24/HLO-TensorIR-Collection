@@ -1,0 +1,10 @@
+HloModule fused_convert.33_module, entry_computation_layout={(s32[2,8192]{0,1})->bf16[2,8192,128256]{0,1,2}}
+
+ENTRY %fused_convert.33.clone (param_0.5802: s32[2,8192]) -> bf16[2,8192,128256] {
+  %param_0.5802 = s32[2,8192]{0,1} parameter(0), metadata={scheduling_name="param_0.5802"}
+  %eq.4.3 = s32[2,8192,128256]{0,1,2} broadcast(%param_0.5802), dimensions={0,1}, metadata={scheduling_name="eq.4.3"}
+  %iota.147.3 = s32[2,8192,128256]{0,1,2} iota(), iota_dimension=2, metadata={scheduling_name="iota.147.3"}
+  %eq.5.3 = pred[2,8192,128256]{0,1,2} compare(%eq.4.3, %iota.147.3), direction=EQ, metadata={scheduling_name="eq.5.3"}
+  ROOT %convert_element_type.131.1 = bf16[2,8192,128256]{0,1,2} convert(%eq.5.3), metadata={scheduling_name="convert_element_type.131.1"}
+}
+

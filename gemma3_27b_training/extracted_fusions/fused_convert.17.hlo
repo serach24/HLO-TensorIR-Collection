@@ -1,0 +1,12 @@
+HloModule fused_convert.17_module, entry_computation_layout={(f32[62,5376,32,128]{3,2,1,0}, s32[])->bf16[1,5376,32,128]{3,2,1,0}}
+
+ENTRY %fused_convert.17.clone (param_0.792: f32[62,5376,32,128], param_1.1072: s32[]) -> bf16[1,5376,32,128] {
+  %param_0.792 = f32[62,5376,32,128]{3,2,1,0} parameter(0), metadata={scheduling_name="param_0.792"}
+  %constant_130_12 = s32[] constant(61)
+  %param_1.1072 = s32[] parameter(1), metadata={scheduling_name="param_1.1072"}
+  %subtract.5.11 = s32[] subtract(%constant_130_12, %param_1.1072), metadata={op_name="jit(train_step)/jit(main)/transpose(jvp(Transformer))/decoder/while/body/sub" source_file="/opt/flax/flax/core/axes_scan.py" source_line=179 scheduling_name="subtract.5.11"}
+  %constant_1507_11 = s32[] constant(0)
+  %dynamic-slice.1532.1 = f32[1,5376,32,128]{3,2,1,0} dynamic-slice(%param_0.792, %subtract.5.11, %constant_1507_11, %constant_1507_11, %constant_1507_11), dynamic_slice_sizes={1,5376,32,128}, metadata={op_name="jit(train_step)/jit(main)/transpose(jvp(Transformer))/decoder/while/body/dynamic_slice" source_file="/opt/flax/flax/core/axes_scan.py" source_line=179 scheduling_name="dynamic-slice.1532.1"}
+  ROOT %convert.102.1 = bf16[1,5376,32,128]{3,2,1,0} convert(%dynamic-slice.1532.1), metadata={op_name="jit(train_step)/jit(main)/transpose(jvp(Transformer))/decoder/while/body/checkpoint/rematted_computation/layers/self_attention/self_attention.query_projection/query/convert_element_type" source_file="/opt/maxtext/MaxText/layers/linears.py" source_line=137 scheduling_name="convert.102.1"}
+}
+

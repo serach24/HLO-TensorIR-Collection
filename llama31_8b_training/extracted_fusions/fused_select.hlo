@@ -1,0 +1,17 @@
+HloModule fused_select_module, entry_computation_layout={(pred[2,8192]{0,1}, f32[2,8192]{0,1}, f32[2,8192]{0,1}, f32[16384]{0})->f32[2,8192]{0,1}}
+
+ENTRY %fused_select.clone (param_0.29308: pred[2,8192], param_1.33675: f32[2,8192], param_2.21716: f32[2,8192], param_3.14030: f32[16384]) -> f32[2,8192] {
+  %param_0.29308 = pred[2,8192]{0,1} parameter(0), metadata={scheduling_name="param_0.29308"}
+  %param_1.33675 = f32[2,8192]{0,1} parameter(1), metadata={scheduling_name="param_1.33675"}
+  %param_2.21716 = f32[2,8192]{0,1} parameter(2), metadata={scheduling_name="param_2.21716"}
+  %param_3.14030 = f32[16384]{0} parameter(3), metadata={scheduling_name="param_3.14030"}
+  %bitcast.498.12 = f32[2,8192]{0,1} bitcast(%param_3.14030), metadata={scheduling_name="bitcast.498.12"}
+  %add.2386.5 = f32[2,8192]{0,1} add(%param_2.21716, %bitcast.498.12), metadata={scheduling_name="add.2386.5"}
+  %square.422.5 = f32[2,8192]{0,1} multiply(%add.2386.5, %add.2386.5), metadata={scheduling_name="square.422.5"}
+  %constant_2882_66 = f32[] constant(0)
+  %broadcast.5144.3 = f32[2,8192]{0,1} broadcast(%constant_2882_66), dimensions={}, metadata={scheduling_name="broadcast.5144.3"}
+  %mul.9455.5 = f32[2,8192]{0,1} multiply(%square.422.5, %broadcast.5144.3), metadata={scheduling_name="mul.9455.5"}
+  %add.5156.3 = f32[2,8192]{0,1} add(%param_1.33675, %mul.9455.5), metadata={scheduling_name="add.5156.3"}
+  ROOT %mul.9456.1 = f32[2,8192]{0,1} select(%param_0.29308, %add.5156.3, %broadcast.5144.3), metadata={scheduling_name="mul.9456.1"}
+}
+

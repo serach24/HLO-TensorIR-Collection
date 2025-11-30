@@ -1,0 +1,8 @@
+HloModule fused_transpose.19_module, entry_computation_layout={(bf16[4096,8192]{0,1})->bf16[8,4096,1024]{0,1,2}}
+
+ENTRY %fused_transpose.19.clone (param_0.1415: bf16[4096,8192]) -> bf16[8,4096,1024] {
+  %param_0.1415 = bf16[4096,8192]{0,1} parameter(0), metadata={scheduling_name="param_0.1415"}
+  %bitcast.37088.1 = bf16[4096,8,1024]{0,1,2} bitcast(%param_0.1415), metadata={scheduling_name="bitcast.37088.1"}
+  ROOT %transpose.4264.1 = bf16[8,4096,1024]{0,1,2} transpose(%bitcast.37088.1), dimensions={1,0,2}, metadata={scheduling_name="transpose.4264.1"}
+}
+

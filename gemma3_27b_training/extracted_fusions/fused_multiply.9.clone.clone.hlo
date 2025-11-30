@@ -1,0 +1,15 @@
+HloModule fused_multiply.9.clone.clone_module, entry_computation_layout={(bf16[5376]{0}, f32[1,16,8192]{2,1,0}, bf16[16,8192,5376]{2,1,0})->bf16[16,8192,5376]{2,1,0}}
+
+ENTRY %fused_multiply.9.clone.clone.clone (param_0.2149: bf16[5376], param_1.2499: f32[1,16,8192], param_2.1366: bf16[16,8192,5376]) -> bf16[16,8192,5376] {
+  %param_2.1366 = bf16[16,8192,5376]{2,1,0} parameter(2), metadata={scheduling_name="param_2.887"}
+  %convert.622.21 = f32[16,8192,5376]{2,1,0} convert(%param_2.1366), metadata={op_name="jit(train_step)/jit(main)/jvp(Transformer)/decoder/decoder_norm/convert_element_type" source_file="/opt/maxtext/MaxText/layers/normalizations.py" source_line=40 scheduling_name="convert.622.14"}
+  %param_1.2499 = f32[1,16,8192]{2,1,0} parameter(1), metadata={scheduling_name="param_1.1793"}
+  %bitcast.124.15 = f32[16,8192]{1,0} bitcast(%param_1.2499), metadata={op_name="jit(train_step)/jit(main)/jvp(Transformer)/decoder/decoder_norm/rsqrt" source_file="/opt/maxtext/MaxText/layers/normalizations.py" source_line=43 scheduling_name="bitcast.124.11"}
+  %broadcast.638.15 = f32[16,8192,5376]{2,1,0} broadcast(%bitcast.124.15), dimensions={0,1}, metadata={op_name="jit(train_step)/jit(main)/jvp(Transformer)/decoder/decoder_norm/mul" source_file="/opt/maxtext/MaxText/layers/normalizations.py" source_line=43 scheduling_name="broadcast.638.11"}
+  %multiply.639.9 = f32[16,8192,5376]{2,1,0} multiply(%convert.622.21, %broadcast.638.15), metadata={op_name="jit(train_step)/jit(main)/jvp(Transformer)/decoder/decoder_norm/mul" source_file="/opt/maxtext/MaxText/layers/normalizations.py" source_line=43 scheduling_name="multiply.639.5"}
+  %convert.640.7 = bf16[16,8192,5376]{2,1,0} convert(%multiply.639.9), metadata={op_name="jit(train_step)/jit(main)/jvp(Transformer)/decoder/decoder_norm/convert_element_type" source_file="/opt/maxtext/MaxText/layers/normalizations.py" source_line=43 scheduling_name="convert.640.3"}
+  %param_0.2149 = bf16[5376]{0} parameter(0), metadata={scheduling_name="param_0.1560"}
+  %broadcast.645.8 = bf16[16,8192,5376]{2,1,0} broadcast(%param_0.2149), dimensions={2}, metadata={op_name="jit(train_step)/jit(main)/jvp(Transformer)/decoder/decoder_norm/mul" source_file="/opt/maxtext/MaxText/layers/normalizations.py" source_line=56 scheduling_name="broadcast.645.1"}
+  ROOT %multiply.646.3 = bf16[16,8192,5376]{2,1,0} multiply(%convert.640.7, %broadcast.645.8), metadata={op_name="jit(train_step)/jit(main)/jvp(Transformer)/decoder/decoder_norm/mul" source_file="/opt/maxtext/MaxText/layers/normalizations.py" source_line=56 scheduling_name="multiply.646.1"}
+}
+

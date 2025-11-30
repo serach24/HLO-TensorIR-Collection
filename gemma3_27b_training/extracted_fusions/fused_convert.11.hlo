@@ -1,0 +1,10 @@
+HloModule fused_convert.11_module, entry_computation_layout={(f32[62,128]{1,0}, s32[])->bf16[1,128]{1,0}}
+
+ENTRY %fused_convert.11.clone (param_0.187: f32[62,128], param_1.178: s32[]) -> bf16[1,128] {
+  %param_0.187 = f32[62,128]{1,0} parameter(0), metadata={scheduling_name="param_0.187"}
+  %param_1.178 = s32[] parameter(1), metadata={scheduling_name="param_1.178"}
+  %constant_108_12 = s32[] constant(0)
+  %dynamic-slice.11.1 = f32[1,128]{1,0} dynamic-slice(%param_0.187, %param_1.178, %constant_108_12), dynamic_slice_sizes={1,128}, metadata={op_name="jit(train_step)/jit(main)/jvp(Transformer)/decoder/while/body/dynamic_slice" source_file="/opt/flax/flax/core/axes_scan.py" source_line=179 scheduling_name="dynamic-slice.11.1"}
+  ROOT %convert.144.1 = bf16[1,128]{1,0} convert(%dynamic-slice.11.1), metadata={op_name="jit(train_step)/jit(main)/jvp(Transformer)/decoder/while/body/layers/self_attention/query_norm/convert_element_type" source_file="/opt/maxtext/MaxText/layers/normalizations.py" source_line=55 scheduling_name="convert.144.1"}
+}
+

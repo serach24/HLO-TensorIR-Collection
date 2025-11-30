@@ -1,0 +1,9 @@
+HloModule fused_convert_module, entry_computation_layout={(s32[2]{0})->f32[128]{0}}
+
+ENTRY %fused_convert.clone (param_0.32328: s32[2]) -> f32[128] {
+  %param_0.32328 = s32[2]{0} parameter(0), metadata={scheduling_name="param_0.32328"}
+  %broadcast_in_dim.655.1 = s32[64,2]{0,1} broadcast(%param_0.32328), dimensions={1}, metadata={scheduling_name="broadcast_in_dim.655.1"}
+  %bitcast.1601.1 = s32[128]{0} bitcast(%broadcast_in_dim.655.1), metadata={scheduling_name="bitcast.1601.1"}
+  ROOT %convert_element_type.3357.1 = f32[128]{0} convert(%bitcast.1601.1), metadata={scheduling_name="convert_element_type.3357.1"}
+}
+

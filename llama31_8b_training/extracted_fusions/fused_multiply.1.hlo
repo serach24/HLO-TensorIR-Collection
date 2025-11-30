@@ -1,0 +1,24 @@
+HloModule fused_multiply.1_module, entry_computation_layout={(f32[1,2,8192]{0,1,2}, f32[2,8192]{0,1}, f32[2,8192]{0,1})->f32[1,2,8192]{0,1,2}}
+
+ENTRY %fused_multiply.1.clone (param_0.36141: f32[1,2,8192], param_1.40847: f32[2,8192], param_2.22398: f32[2,8192]) -> f32[1,2,8192] {
+  %param_1.40847 = f32[2,8192]{0,1} parameter(1), metadata={scheduling_name="param_1.40847"}
+  %bitcast.2284.3 = f32[1,2,8192]{0,1,2} bitcast(%param_1.40847), metadata={scheduling_name="bitcast.2284.3"}
+  %param_0.36141 = f32[1,2,8192]{0,1,2} parameter(0), metadata={scheduling_name="param_0.36141"}
+  %param_2.22398 = f32[2,8192]{0,1} parameter(2), metadata={scheduling_name="param_2.22398"}
+  %constant_2883_66 = f32[] constant(0.000244140625)
+  %broadcast.5097.197 = f32[2,8192]{0,1} broadcast(%constant_2883_66), dimensions={}, metadata={scheduling_name="broadcast.5097.197"}
+  %div.1099.5 = f32[2,8192]{0,1} multiply(%param_2.22398, %broadcast.5097.197), metadata={scheduling_name="div.1099.5"}
+  %constant_2884_66 = f32[] constant(1e-05)
+  %broadcast.5098.67 = f32[2,8192]{0,1} broadcast(%constant_2884_66), dimensions={}, metadata={scheduling_name="broadcast.5098.67"}
+  %add.2383.3 = f32[2,8192]{0,1} add(%div.1099.5, %broadcast.5098.67), metadata={scheduling_name="add.2383.3"}
+  %bitcast.2281.8 = f32[1,2,8192]{0,1,2} bitcast(%add.2383.3), metadata={scheduling_name="bitcast.2281.8"}
+  %divide.1.7 = f32[1,2,8192]{0,1,2} divide(%param_0.36141, %bitcast.2281.8), metadata={scheduling_name="divide.1.7"}
+  %constant_5663_2 = f32[] constant(-0.5)
+  %broadcast.6.67 = f32[1,2,8192]{0,1,2} broadcast(%constant_5663_2), dimensions={}, metadata={scheduling_name="broadcast.6.67"}
+  %multiply.4.5 = f32[1,2,8192]{0,1,2} multiply(%divide.1.7, %broadcast.6.67), metadata={scheduling_name="multiply.4.5"}
+  %multiply.5.3 = f32[1,2,8192]{0,1,2} multiply(%bitcast.2284.3, %multiply.4.5), metadata={scheduling_name="multiply.5.3"}
+  %constant_5664_2 = f32[] constant(0.00048828125)
+  %broadcast.7.1 = f32[1,2,8192]{0,1,2} broadcast(%constant_5664_2), dimensions={}, metadata={scheduling_name="broadcast.7.1"}
+  ROOT %multiply.6.1 = f32[1,2,8192]{0,1,2} multiply(%multiply.5.3, %broadcast.7.1), metadata={scheduling_name="multiply.6.1"}
+}
+

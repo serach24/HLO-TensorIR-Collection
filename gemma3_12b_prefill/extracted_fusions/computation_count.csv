@@ -1,0 +1,7 @@
+Computation, Count
+fused_multiply.47, 48
+fused_slice.47, 1
+fused_concatenate.47, 48
+fused_transpose.95, 48
+fused_slice.46, 47
+fused_add, 8

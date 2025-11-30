@@ -1,0 +1,27 @@
+HloModule fused_add_module, entry_computation_layout={(bf16[1,4096,4096]{0,1,2}, f32[1,4096,1]{0,1,2}, bf16[1,4096,4096]{0,1,2}, f32[1,4096,1]{0,1,2}, bf16[4096]{0}, /*index=5*/bf16[4096,4096]{0,1}, bf16[4096,4096]{0,1})->bf16[1,4096,4096]{0,1,2}}
+
+ENTRY %fused_add.clone (param_0.24625: bf16[1,4096,4096], param_1.24159: f32[1,4096,1], param_2.6874: bf16[1,4096,4096], param_3.3176: f32[1,4096,1], param_4.2090: bf16[4096], param_5.4602: bf16[4096,4096], param_6.3359: bf16[4096,4096]) -> bf16[1,4096,4096] {
+  %param_0.24625 = bf16[1,4096,4096]{0,1,2} parameter(0), metadata={scheduling_name="param_0.24625"}
+  %param_5.4602 = bf16[4096,4096]{0,1} parameter(5), metadata={scheduling_name="param_5.4602"}
+  %param_6.3359 = bf16[4096,4096]{0,1} parameter(6), metadata={scheduling_name="param_6.3359"}
+  %add.494.1 = bf16[4096,4096]{0,1} add(%param_5.4602, %param_6.3359), metadata={scheduling_name="add.494.1"}
+  %bitcast.1618.6 = bf16[1,4096,4096]{0,1,2} bitcast(%add.494.1), metadata={scheduling_name="bitcast.1618.6"}
+  %param_4.2090 = bf16[4096]{0} parameter(4), metadata={scheduling_name="param_4.2090"}
+  %broadcast.7221.6 = bf16[1,4096,4096]{0,1,2} broadcast(%param_4.2090), dimensions={2}, metadata={scheduling_name="broadcast.7221.6"}
+  %multiply.3243.5 = bf16[1,4096,4096]{0,1,2} multiply(%bitcast.1618.6, %broadcast.7221.6), metadata={scheduling_name="multiply.3243.5"}
+  %convert.1438.8 = f32[1,4096,4096]{0,1,2} convert(%multiply.3243.5), metadata={scheduling_name="convert.1438.8"}
+  %param_3.3176 = f32[1,4096,1]{0,1,2} parameter(3), metadata={scheduling_name="param_3.3176"}
+  %bitcast.1529.11 = f32[4096]{0} bitcast(%param_3.3176), metadata={scheduling_name="bitcast.1529.11"}
+  %broadcast.7220.11 = f32[1,4096,4096]{0,1,2} broadcast(%bitcast.1529.11), dimensions={1}, metadata={scheduling_name="broadcast.7220.11"}
+  %multiply.3244.5 = f32[1,4096,4096]{0,1,2} multiply(%convert.1438.8, %broadcast.7220.11), metadata={scheduling_name="multiply.3244.5"}
+  %param_2.6874 = bf16[1,4096,4096]{0,1,2} parameter(2), metadata={scheduling_name="param_2.6874"}
+  %convert.1405.14 = f32[1,4096,4096]{0,1,2} convert(%param_2.6874), metadata={scheduling_name="convert.1405.14"}
+  %param_1.24159 = f32[1,4096,1]{0,1,2} parameter(1), metadata={scheduling_name="param_1.24159"}
+  %bitcast.1620.7 = f32[4096]{0} bitcast(%param_1.24159), metadata={scheduling_name="bitcast.1620.7"}
+  %broadcast.7294.7 = f32[1,4096,4096]{0,1,2} broadcast(%bitcast.1620.7), dimensions={1}, metadata={scheduling_name="broadcast.7294.7"}
+  %multiply.3249.5 = f32[1,4096,4096]{0,1,2} multiply(%convert.1405.14, %broadcast.7294.7), metadata={scheduling_name="multiply.3249.5"}
+  %add.3438.3 = f32[1,4096,4096]{0,1,2} add(%multiply.3244.5, %multiply.3249.5), metadata={scheduling_name="add.3438.3"}
+  %convert.1439.3 = bf16[1,4096,4096]{0,1,2} convert(%add.3438.3), metadata={scheduling_name="convert.1439.3"}
+  ROOT %add.3439.1 = bf16[1,4096,4096]{0,1,2} add(%param_0.24625, %convert.1439.3), metadata={scheduling_name="add.3439.1"}
+}
+

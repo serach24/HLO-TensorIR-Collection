@@ -1,0 +1,28 @@
+HloModule fused_transpose.192_module, entry_computation_layout={(f32[], f32[512,128256]{0,1}, f32[], f32[128256,512]{0,1}, f32[512,128256]{0,1}, /*index=5*/f32[])->f32[512,128256]{0,1}}
+
+ENTRY %fused_transpose.192.clone (param_0.13318: f32[], param_1.40912: f32[512,128256], param_2.22463: f32[], param_3.14324: f32[128256,512], param_4.9564: f32[512,128256], param_5.7212: f32[]) -> f32[512,128256] {
+  %param_3.14324 = f32[128256,512]{0,1} parameter(3), metadata={scheduling_name="param_3.14324"}
+  %transpose.2251.1 = f32[512,128256]{0,1} transpose(%param_3.14324), dimensions={1,0}, metadata={scheduling_name="transpose.2251.1"}
+  %param_0.13318 = f32[] parameter(0), metadata={scheduling_name="param_0.13318"}
+  %mul.9428.4 = f32[512,128256]{0,1} broadcast(%param_0.13318), dimensions={}, metadata={scheduling_name="mul.9428.4"}
+  %param_1.40912 = f32[512,128256]{0,1} parameter(1), metadata={scheduling_name="param_1.40912"}
+  %param_2.22463 = f32[] parameter(2), metadata={scheduling_name="param_2.22463"}
+  %div.3046.6 = f32[512,128256]{0,1} broadcast(%param_2.22463), dimensions={}, metadata={scheduling_name="div.3046.6"}
+  %param_4.9564 = f32[512,128256]{0,1} parameter(4), metadata={scheduling_name="param_4.9564"}
+  %param_5.7212 = f32[] parameter(5), metadata={scheduling_name="param_5.7212"}
+  %div.3047.4 = f32[512,128256]{0,1} broadcast(%param_5.7212), dimensions={}, metadata={scheduling_name="div.3047.4"}
+  %divide.291.3 = f32[512,128256]{0,1} divide(%param_4.9564, %div.3047.4), metadata={scheduling_name="divide.291.3"}
+  %sqrt.359.1 = f32[512,128256]{0,1} sqrt(%divide.291.3), metadata={scheduling_name="sqrt.359.1"}
+  %constant_5660_4 = f32[] constant(1e-08)
+  %add.4835.10 = f32[512,128256]{0,1} broadcast(%constant_5660_4), dimensions={}, metadata={scheduling_name="add.4835.10"}
+  %add.322.7 = f32[512,128256]{0,1} add(%sqrt.359.1, %add.4835.10), metadata={scheduling_name="add.322.7"}
+  %multiply.781.5 = f32[512,128256]{0,1} multiply(%div.3046.6, %add.322.7), metadata={scheduling_name="multiply.781.5"}
+  %divide.292.3 = f32[512,128256]{0,1} divide(%param_1.40912, %multiply.781.5), metadata={scheduling_name="divide.292.3"}
+  %constant_13810_3 = f32[] constant(0.1)
+  %broadcast.5210.8 = f32[512,128256]{0,1} broadcast(%constant_13810_3), dimensions={}, metadata={scheduling_name="broadcast.5210.8"}
+  %multiply.782.5 = f32[512,128256]{0,1} multiply(%transpose.2251.1, %broadcast.5210.8), metadata={scheduling_name="multiply.782.5"}
+  %add.323.3 = f32[512,128256]{0,1} add(%divide.292.3, %multiply.782.5), metadata={scheduling_name="add.323.3"}
+  %multiply.783.3 = f32[512,128256]{0,1} multiply(%mul.9428.4, %add.323.3), metadata={scheduling_name="multiply.783.3"}
+  ROOT %add.324.1 = f32[512,128256]{0,1} add(%transpose.2251.1, %multiply.783.3), metadata={scheduling_name="add.324.1"}
+}
+

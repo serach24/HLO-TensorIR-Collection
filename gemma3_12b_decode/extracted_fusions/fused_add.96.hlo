@@ -1,0 +1,25 @@
+HloModule fused_add.96_module, entry_computation_layout={(bf16[1,1,3840]{0,1,2}, bf16[3840]{0}, bf16[3840]{0}, f32[])->bf16[1,1,3840]{0,1,2}}
+
+ENTRY %fused_add.96.clone (param_0.4770: bf16[1,1,3840], param_1.13713: bf16[3840], param_2.10556: bf16[3840], param_3.6899: f32[]) -> bf16[1,1,3840] {
+  %param_2.10556 = bf16[3840]{0} parameter(2), metadata={scheduling_name="param_2.10556"}
+  %param_3.6899 = f32[] parameter(3), metadata={scheduling_name="param_3.6899"}
+  %constant_2456_2 = f32[] constant(0.00026041668)
+  %multiply.6895.3 = f32[] multiply(%param_3.6899, %constant_2456_2), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/post_ffw_norm/div" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="multiply.6895.3"}
+  %convert.5269.3 = bf16[] convert(%multiply.6895.3), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/post_ffw_norm/convert_element_type" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="convert.5269.3"}
+  %constant_1047_4 = bf16[] constant(9.984e-07)
+  %add.4684.3 = bf16[] add(%convert.5269.3, %constant_1047_4), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/post_ffw_norm/add" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="add.4684.3"}
+  %convert.6443.5 = f32[] convert(%add.4684.3), metadata={scheduling_name="convert.6443.5"}
+  %rsqrt.1157.5 = f32[] rsqrt(%convert.6443.5), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/post_ffw_norm/rsqrt" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="rsqrt.1157.5"}
+  %convert.6444.3 = bf16[] convert(%rsqrt.1157.5), metadata={scheduling_name="convert.6444.3"}
+  %broadcast.8309.5 = bf16[3840]{0} broadcast(%convert.6444.3), dimensions={}, metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/post_ffw_norm/mul" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="broadcast.8309.5"}
+  %multiply.6013.5 = bf16[3840]{0} multiply(%param_2.10556, %broadcast.8309.5), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/post_ffw_norm/mul" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="multiply.6013.5"}
+  %param_1.13713 = bf16[3840]{0} parameter(1), metadata={scheduling_name="param_1.13713"}
+  %constant_1040_54 = bf16[] constant(1)
+  %broadcast.8280.763 = bf16[3840]{0} broadcast(%constant_1040_54), dimensions={}, metadata={scheduling_name="broadcast.8280.763"}
+  %add.3977.5 = bf16[3840]{0} add(%param_1.13713, %broadcast.8280.763), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/post_ffw_norm/add" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="add.3977.5"}
+  %multiply.6702.3 = bf16[3840]{0} multiply(%multiply.6013.5, %add.3977.5), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/post_ffw_norm/mul" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="multiply.6702.3"}
+  %bitcast.184.1 = bf16[1,1,3840]{0,1,2} bitcast(%multiply.6702.3), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/post_ffw_norm/mul" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="bitcast.184.1"}
+  %param_0.4770 = bf16[1,1,3840]{0,1,2} parameter(0), metadata={scheduling_name="param_0.4770"}
+  ROOT %add.2672.1 = bf16[1,1,3840]{0,1,2} add(%bitcast.184.1, %param_0.4770), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/add" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="add.2672.1"}
+}
+

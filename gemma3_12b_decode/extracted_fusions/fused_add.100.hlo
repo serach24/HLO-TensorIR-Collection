@@ -1,0 +1,8 @@
+HloModule fused_add.100_module, entry_computation_layout={(s32[1]{0})->s32[1]{0}}
+
+ENTRY %fused_add.100.clone (param_0.20782: s32[1]) -> s32[1] {
+  %param_0.20782 = s32[1]{0} parameter(0), metadata={scheduling_name="param_0.20782"}
+  %constant_1156_4 = s32[1]{0} constant({1})
+  ROOT %add.3867.1 = s32[1]{0} add(%param_0.20782, %constant_1156_4), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_11/attn/add" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="add.3867.1"}
+}
+

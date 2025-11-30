@@ -1,0 +1,13 @@
+HloModule fused_select.4_module, entry_computation_layout={(f32[62,21504,5376]{2,1,0}, f32[], pred[])->f32[21504,62,5376]{2,1,0}}
+
+ENTRY %fused_select.4.clone (param_0.1351: f32[62,21504,5376], param_1.1504: f32[], param_2.759: pred[]) -> f32[21504,62,5376] {
+  %param_2.759 = pred[] parameter(2), metadata={scheduling_name="param_2.759"}
+  %broadcast.1774.1 = pred[21504,62,5376]{2,1,0} broadcast(%param_2.759), dimensions={}, metadata={op_name="jit(train_step)/jit(main)/select_n" source_file="/usr/local/lib/python3.12/dist-packages/optax/transforms/_clipping.py" source_line=100 scheduling_name="broadcast.1774.1"}
+  %param_0.1351 = f32[62,21504,5376]{2,1,0} parameter(0), metadata={scheduling_name="param_0.1351"}
+  %transpose.1643.1 = f32[21504,62,5376]{2,1,0} transpose(%param_0.1351), dimensions={1,0,2}, metadata={op_name="jit(train_step)/jit(main)/transpose(jvp(Transformer))/decoder/while" source_file="/opt/flax/flax/core/axes_scan.py" source_line=179 scheduling_name="transpose.1643.1"}
+  %param_1.1504 = f32[] parameter(1), metadata={scheduling_name="param_1.1504"}
+  %broadcast.1772.1 = f32[21504,62,5376]{2,1,0} broadcast(%param_1.1504), dimensions={}, metadata={op_name="jit(train_step)/jit(main)/div" source_file="/usr/local/lib/python3.12/dist-packages/optax/transforms/_clipping.py" source_line=100 scheduling_name="broadcast.1772.1"}
+  %divide.1773.3 = f32[21504,62,5376]{2,1,0} divide(%transpose.1643.1, %broadcast.1772.1), metadata={op_name="jit(train_step)/jit(main)/div" source_file="/usr/local/lib/python3.12/dist-packages/optax/transforms/_clipping.py" source_line=100 scheduling_name="divide.1773.3"}
+  ROOT %select.1775.1 = f32[21504,62,5376]{2,1,0} select(%broadcast.1774.1, %transpose.1643.1, %divide.1773.3), metadata={op_name="jit(train_step)/jit(main)/select_n" source_file="/usr/local/lib/python3.12/dist-packages/optax/transforms/_clipping.py" source_line=100 scheduling_name="select.1775.1"}
+}
+

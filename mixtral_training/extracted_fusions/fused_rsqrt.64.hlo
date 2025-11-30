@@ -1,0 +1,15 @@
+HloModule fused_rsqrt.64_module, entry_computation_layout={(f32[4096]{0})->f32[1,4096,1]{0,1,2}}
+
+ENTRY %fused_rsqrt.64.clone (param_0.52707: f32[4096]) -> f32[1,4096,1] {
+  %param_0.52707 = f32[4096]{0} parameter(0), metadata={scheduling_name="param_0.52707"}
+  %bitcast.31281.7 = f32[1,4096]{0,1} bitcast(%param_0.52707), metadata={scheduling_name="bitcast.31281.7"}
+  %constant_3957_1 = f32[] constant(0.000244140625)
+  %broadcast.5380.199 = f32[1,4096]{0,1} broadcast(%constant_3957_1), dimensions={}, metadata={scheduling_name="broadcast.5380.199"}
+  %multiply.3147.7 = f32[1,4096]{0,1} multiply(%bitcast.31281.7, %broadcast.5380.199), metadata={scheduling_name="multiply.3147.7"}
+  %constant_3958_1 = f32[] constant(1e-05)
+  %broadcast.5381.69 = f32[1,4096]{0,1} broadcast(%constant_3958_1), dimensions={}, metadata={scheduling_name="broadcast.5381.69"}
+  %add.3383.5 = f32[1,4096]{0,1} add(%multiply.3147.7, %broadcast.5381.69), metadata={scheduling_name="add.3383.5"}
+  %bitcast.1519.1 = f32[1,4096,1]{0,1,2} bitcast(%add.3383.5), metadata={scheduling_name="bitcast.1519.1"}
+  ROOT %rsqrt.128.1 = f32[1,4096,1]{0,1,2} rsqrt(%bitcast.1519.1), metadata={scheduling_name="rsqrt.128.1"}
+}
+

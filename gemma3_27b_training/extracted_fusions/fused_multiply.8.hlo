@@ -1,0 +1,31 @@
+HloModule fused_multiply.8_module, entry_computation_layout={(f32[16,8192]{1,0}, f32[16,8192,262144]{2,1,0}, f32[1,16,8192]{2,1,0}, s32[16,8192]{1,0}, pred[16,8192]{1,0}, /*index=5*/f32[])->bf16[16,8192,262144]{2,1,0}}
+
+ENTRY %fused_multiply.8.clone (param_0.1332: f32[16,8192], param_1.1472: f32[16,8192,262144], param_2.753: f32[1,16,8192], param_3.802: s32[16,8192], param_4.450: pred[16,8192], param_5.317: f32[]) -> bf16[16,8192,262144] {
+  %param_4.450 = pred[16,8192]{1,0} parameter(4), metadata={scheduling_name="param_4.450"}
+  %param_5.317 = f32[] parameter(5), metadata={scheduling_name="param_5.317"}
+  %broadcast.722.3 = f32[16,8192]{1,0} broadcast(%param_5.317), dimensions={}, metadata={op_name="jit(train_step)/jit(main)/broadcast_in_dim" source_file="/opt/maxtext/MaxText/train.py" source_line=394 scheduling_name="broadcast.722.3"}
+  %constant_199_60 = f32[] constant(0)
+  %broadcast.281.4 = f32[16,8192]{1,0} broadcast(%constant_199_60), dimensions={}, metadata={scheduling_name="broadcast.281.4"}
+  %select.3.3 = f32[16,8192]{1,0} select(%param_4.450, %broadcast.722.3, %broadcast.281.4), metadata={op_name="jit(train_step)/jit(main)/mul" source_file="/opt/maxtext/MaxText/train.py" source_line=393 scheduling_name="select.3.3"}
+  %broadcast.740.3 = f32[16,8192,262144]{2,1,0} broadcast(%select.3.3), dimensions={0,1}, metadata={op_name="jit(train_step)/jit(main)/mul" source_file="/opt/maxtext/MaxText/train.py" source_line=390 scheduling_name="broadcast.740.3"}
+  %param_2.753 = f32[1,16,8192]{2,1,0} parameter(2), metadata={scheduling_name="param_2.753"}
+  %bitcast.130.13 = f32[16,8192]{1,0} bitcast(%param_2.753), metadata={op_name="jit(train_step)/jit(main)/add" source_file="/opt/maxtext/MaxText/train.py" source_line=390 scheduling_name="bitcast.130.13"}
+  %broadcast.730.13 = f32[16,8192,262144]{2,1,0} broadcast(%bitcast.130.13), dimensions={0,1}, metadata={op_name="jit(train_step)/jit(main)/mul" source_file="/opt/maxtext/MaxText/train.py" source_line=390 scheduling_name="broadcast.730.13"}
+  %param_1.1472 = f32[16,8192,262144]{2,1,0} parameter(1), metadata={scheduling_name="param_1.1472"}
+  %multiply.731.11 = f32[16,8192,262144]{2,1,0} multiply(%broadcast.730.13, %param_1.1472), metadata={op_name="jit(train_step)/jit(main)/mul" source_file="/opt/maxtext/MaxText/train.py" source_line=390 scheduling_name="multiply.731.11"}
+  %param_0.1332 = f32[16,8192]{1,0} parameter(0), metadata={scheduling_name="param_0.1332"}
+  %broadcast.734.3 = f32[16,8192,262144]{2,1,0} broadcast(%param_0.1332), dimensions={0,1}, metadata={op_name="jit(train_step)/jit(main)/div" source_file="/opt/maxtext/MaxText/train.py" source_line=390 scheduling_name="broadcast.734.3"}
+  %divide.735.9 = f32[16,8192,262144]{2,1,0} divide(%multiply.731.11, %broadcast.734.3), metadata={op_name="jit(train_step)/jit(main)/div" source_file="/opt/maxtext/MaxText/train.py" source_line=390 scheduling_name="divide.735.9"}
+  %param_3.802 = s32[16,8192]{1,0} parameter(3), metadata={scheduling_name="param_3.802"}
+  %broadcast.237.3 = s32[16,8192,262144]{2,1,0} broadcast(%param_3.802), dimensions={0,1}, metadata={op_name="jit(train_step)/jit(main)/jvp(jit(_one_hot))/eq" source_file="/opt/maxtext/MaxText/train.py" source_line=389 scheduling_name="broadcast.237.3"}
+  %iota.5.3 = s32[16,8192,262144]{2,1,0} iota(), iota_dimension=2, metadata={op_name="jit(train_step)/jit(main)/jvp(jit(_one_hot))/eq" source_file="/opt/maxtext/MaxText/train.py" source_line=389 scheduling_name="iota.5.3"}
+  %compare.0.3 = pred[16,8192,262144]{2,1,0} compare(%broadcast.237.3, %iota.5.3), direction=EQ, metadata={op_name="jit(train_step)/jit(main)/jvp(jit(_one_hot))/eq" source_file="/opt/maxtext/MaxText/train.py" source_line=389 scheduling_name="compare.0.3"}
+  %convert.83.3 = f32[16,8192,262144]{2,1,0} convert(%compare.0.3), metadata={op_name="jit(train_step)/jit(main)/jvp(jit(_one_hot))/convert_element_type" source_file="/opt/maxtext/MaxText/train.py" source_line=389 scheduling_name="convert.83.3"}
+  %subtract.736.7 = f32[16,8192,262144]{2,1,0} subtract(%divide.735.9, %convert.83.3), metadata={op_name="jit(train_step)/jit(main)/sub" source_file="/opt/maxtext/MaxText/train.py" source_line=390 scheduling_name="subtract.736.7"}
+  %multiply.741.5 = f32[16,8192,262144]{2,1,0} multiply(%broadcast.740.3, %subtract.736.7), metadata={op_name="jit(train_step)/jit(main)/mul" source_file="/opt/maxtext/MaxText/train.py" source_line=390 scheduling_name="multiply.741.5"}
+  %convert.742.3 = bf16[16,8192,262144]{2,1,0} convert(%multiply.741.5), metadata={op_name="jit(train_step)/jit(main)/transpose(jvp(Transformer))/decoder/convert_element_type" source_file="/opt/maxtext/MaxText/layers/models.py" source_line=647 scheduling_name="convert.742.3"}
+  %constant_223_1 = bf16[] constant(0.01361)
+  %broadcast.503.1 = bf16[16,8192,262144]{2,1,0} broadcast(%constant_223_1), dimensions={}, metadata={scheduling_name="broadcast.503.1"}
+  ROOT %multiply.345.1 = bf16[16,8192,262144]{2,1,0} multiply(%convert.742.3, %broadcast.503.1), metadata={op_name="jit(train_step)/jit(main)/transpose(jvp(Transformer))/decoder/div" source_file="/opt/maxtext/MaxText/layers/models.py" source_line=622 scheduling_name="multiply.345.1"}
+}
+

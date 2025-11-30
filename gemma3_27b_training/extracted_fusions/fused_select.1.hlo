@@ -1,0 +1,15 @@
+HloModule fused_select.1_module, entry_computation_layout={(f32[62,5376,32,128]{3,2,1,0}, f32[], pred[])->f32[5376,62,32,128]{3,2,1,0}}
+
+ENTRY %fused_select.1.clone (param_0.1555: f32[62,5376,32,128], param_1.1786: f32[], param_2.880: pred[]) -> f32[5376,62,32,128] {
+  %param_2.880 = pred[] parameter(2), metadata={scheduling_name="param_2.880"}
+  %broadcast.1806.1 = pred[5376,62,32,128]{3,2,1,0} broadcast(%param_2.880), dimensions={}, metadata={op_name="jit(train_step)/jit(main)/select_n" source_file="/usr/local/lib/python3.12/dist-packages/optax/transforms/_clipping.py" source_line=100 scheduling_name="broadcast.1806.1"}
+  %param_0.1555 = f32[62,5376,32,128]{3,2,1,0} parameter(0), metadata={scheduling_name="param_0.1555"}
+  %bitcast.472.5 = f32[62,5376,4096]{2,1,0} bitcast(%param_0.1555), metadata={op_name="jit(train_step)/jit(main)/transpose(jvp(Transformer))/decoder/while" source_file="/opt/flax/flax/core/axes_scan.py" source_line=179 scheduling_name="bitcast.472.5"}
+  %transpose.135.5 = f32[5376,62,4096]{2,1,0} transpose(%bitcast.472.5), dimensions={1,0,2}, metadata={op_name="jit(train_step)/jit(main)/transpose(jvp(Transformer))/decoder/while" source_file="/opt/flax/flax/core/axes_scan.py" source_line=179 scheduling_name="transpose.135.5"}
+  %bitcast.473.1 = f32[5376,62,32,128]{3,2,1,0} bitcast(%transpose.135.5), metadata={op_name="jit(train_step)/jit(main)/transpose(jvp(Transformer))/decoder/while" source_file="/opt/flax/flax/core/axes_scan.py" source_line=179 scheduling_name="bitcast.473.1"}
+  %param_1.1786 = f32[] parameter(1), metadata={scheduling_name="param_1.1786"}
+  %broadcast.1804.3 = f32[5376,62,32,128]{3,2,1,0} broadcast(%param_1.1786), dimensions={}, metadata={op_name="jit(train_step)/jit(main)/div" source_file="/usr/local/lib/python3.12/dist-packages/optax/transforms/_clipping.py" source_line=100 scheduling_name="broadcast.1804.3"}
+  %divide.1805.3 = f32[5376,62,32,128]{3,2,1,0} divide(%bitcast.473.1, %broadcast.1804.3), metadata={op_name="jit(train_step)/jit(main)/div" source_file="/usr/local/lib/python3.12/dist-packages/optax/transforms/_clipping.py" source_line=100 scheduling_name="divide.1805.3"}
+  ROOT %select.1807.1 = f32[5376,62,32,128]{3,2,1,0} select(%broadcast.1806.1, %bitcast.473.1, %divide.1805.3), metadata={op_name="jit(train_step)/jit(main)/select_n" source_file="/usr/local/lib/python3.12/dist-packages/optax/transforms/_clipping.py" source_line=100 scheduling_name="select.1807.1"}
+}
+

@@ -1,0 +1,24 @@
+HloModule fused_multiply.5_module, entry_computation_layout={(f32[1,16,8192]{2,1,0}, f32[16,8192]{1,0}, f32[16,8192]{1,0})->f32[1,16,8192]{2,1,0}}
+
+ENTRY %fused_multiply.5.clone (param_0.972: f32[1,16,8192], param_1.1077: f32[16,8192], param_2.633: f32[16,8192]) -> f32[1,16,8192] {
+  %param_1.1077 = f32[16,8192]{1,0} parameter(1), metadata={scheduling_name="param_1.1077"}
+  %bitcast.175.3 = f32[1,16,8192]{2,1,0} bitcast(%param_1.1077), metadata={scheduling_name="bitcast.175.3"}
+  %param_0.972 = f32[1,16,8192]{2,1,0} parameter(0), metadata={scheduling_name="param_0.972"}
+  %param_2.633 = f32[16,8192]{1,0} parameter(2), metadata={scheduling_name="param_2.633"}
+  %constant_45_6 = f32[] constant(0.000186011908)
+  %broadcast.302.18 = f32[16,8192]{1,0} broadcast(%constant_45_6), dimensions={}, metadata={scheduling_name="broadcast.302.18"}
+  %multiply.210.5 = f32[16,8192]{1,0} multiply(%param_2.633, %broadcast.302.18), metadata={op_name="jit(train_step)/jit(main)/transpose(jvp(Transformer))/decoder/while/body/checkpoint/rematted_computation/layers/pre_ffw_norm/div" source_file="/opt/maxtext/MaxText/layers/normalizations.py" source_line=42 scheduling_name="multiply.210.5"}
+  %constant_14_10 = f32[] constant(1e-06)
+  %broadcast.397.10 = f32[16,8192]{1,0} broadcast(%constant_14_10), dimensions={}, metadata={scheduling_name="broadcast.397.10"}
+  %add.63.3 = f32[16,8192]{1,0} add(%multiply.210.5, %broadcast.397.10), metadata={op_name="jit(train_step)/jit(main)/transpose(jvp(Transformer))/decoder/while/body/checkpoint/rematted_computation/layers/pre_ffw_norm/add" source_file="/opt/maxtext/MaxText/layers/normalizations.py" source_line=43 scheduling_name="add.63.3"}
+  %bitcast.159.6 = f32[1,16,8192]{2,1,0} bitcast(%add.63.3), metadata={scheduling_name="bitcast.159.6"}
+  %divide.45.5 = f32[1,16,8192]{2,1,0} divide(%param_0.972, %bitcast.159.6), metadata={op_name="jit(train_step)/jit(main)/transpose(jvp(Transformer))/decoder/while/body/checkpoint/rematted_computation/layers/pre_ffw_norm/div" source_file="/opt/maxtext/MaxText/layers/normalizations.py" source_line=43 scheduling_name="divide.45.5"}
+  %constant_31_5 = f32[] constant(-0.5)
+  %broadcast.431.16 = f32[1,16,8192]{2,1,0} broadcast(%constant_31_5), dimensions={}, metadata={scheduling_name="broadcast.431.16"}
+  %multiply.283.5 = f32[1,16,8192]{2,1,0} multiply(%divide.45.5, %broadcast.431.16), metadata={op_name="jit(train_step)/jit(main)/transpose(jvp(Transformer))/decoder/while/body/checkpoint/rematted_computation/layers/pre_ffw_norm/mul" source_file="/opt/maxtext/MaxText/layers/normalizations.py" source_line=43 scheduling_name="multiply.283.5"}
+  %multiply.284.3 = f32[1,16,8192]{2,1,0} multiply(%bitcast.175.3, %multiply.283.5), metadata={op_name="jit(train_step)/jit(main)/transpose(jvp(Transformer))/decoder/while/body/checkpoint/layers/pre_ffw_norm/mul" source_file="/opt/maxtext/MaxText/layers/normalizations.py" source_line=43 scheduling_name="multiply.284.3"}
+  %constant_132_2 = f32[] constant(0.000372023816)
+  %broadcast.432.1 = f32[1,16,8192]{2,1,0} broadcast(%constant_132_2), dimensions={}, metadata={op_name="jit(train_step)/jit(main)/transpose(jvp(Transformer))/decoder/while/body/checkpoint/layers/post_ffw_norm/mul" source_file="/opt/maxtext/MaxText/layers/normalizations.py" source_line=42 scheduling_name="broadcast.432.1"}
+  ROOT %multiply.285.1 = f32[1,16,8192]{2,1,0} multiply(%multiply.284.3, %broadcast.432.1), metadata={op_name="jit(train_step)/jit(main)/transpose(jvp(Transformer))/decoder/while/body/checkpoint/layers/pre_ffw_norm/mul" source_file="/opt/maxtext/MaxText/layers/normalizations.py" source_line=42 scheduling_name="multiply.285.1"}
+}
+

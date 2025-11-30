@@ -1,0 +1,22 @@
+HloModule fused_concatenate_module, entry_computation_layout={(bf16[1,1,4096,64]{0,1,2,3}, bf16[1,1,4096,64]{0,1,2,3}, bf16[4096,4096]{0,1})->bf16[1,4096,32,128]{0,1,2,3}}
+
+ENTRY %fused_concatenate.clone (param_0.28346: bf16[1,1,4096,64], param_1.29533: bf16[1,1,4096,64], param_2.10561: bf16[4096,4096]) -> bf16[1,4096,32,128] {
+  %param_2.10561 = bf16[4096,4096]{0,1} parameter(2), metadata={scheduling_name="param_2.10561"}
+  %bitcast.35190.6 = bf16[1,4096,32,128]{0,1,2,3} bitcast(%param_2.10561), metadata={scheduling_name="bitcast.35190.6"}
+  %slice.128.3 = bf16[1,4096,32,64]{0,1,2,3} slice(%bitcast.35190.6), slice={[0:1], [0:4096], [0:32], [0:64]}, metadata={scheduling_name="slice.128.3"}
+  %param_1.29533 = bf16[1,1,4096,64]{0,1,2,3} parameter(1), metadata={scheduling_name="param_1.29533"}
+  %bitcast.8.262 = bf16[4096,64]{0,1} bitcast(%param_1.29533), metadata={scheduling_name="bitcast.8.262"}
+  %broadcast.5389.133 = bf16[1,4096,32,64]{0,1,2,3} broadcast(%bitcast.8.262), dimensions={1,3}, metadata={scheduling_name="broadcast.5389.133"}
+  %multiply.1734.3 = bf16[1,4096,32,64]{0,1,2,3} multiply(%slice.128.3, %broadcast.5389.133), metadata={scheduling_name="multiply.1734.3"}
+  %slice.129.3 = bf16[1,4096,32,64]{0,1,2,3} slice(%bitcast.35190.6), slice={[0:1], [0:4096], [0:32], [64:128]}, metadata={scheduling_name="slice.129.3"}
+  %param_0.28346 = bf16[1,1,4096,64]{0,1,2,3} parameter(0), metadata={scheduling_name="param_0.28346"}
+  %bitcast.9.388 = bf16[4096,64]{0,1} bitcast(%param_0.28346), metadata={scheduling_name="bitcast.9.388"}
+  %broadcast.5391.259 = bf16[1,4096,32,64]{0,1,2,3} broadcast(%bitcast.9.388), dimensions={1,3}, metadata={scheduling_name="broadcast.5391.259"}
+  %multiply.1736.5 = bf16[1,4096,32,64]{0,1,2,3} multiply(%slice.129.3, %broadcast.5391.259), metadata={scheduling_name="multiply.1736.5"}
+  %subtract.65.3 = bf16[1,4096,32,64]{0,1,2,3} subtract(%multiply.1734.3, %multiply.1736.5), metadata={scheduling_name="subtract.65.3"}
+  %multiply.1737.3 = bf16[1,4096,32,64]{0,1,2,3} multiply(%slice.129.3, %broadcast.5389.133), metadata={scheduling_name="multiply.1737.3"}
+  %multiply.1738.5 = bf16[1,4096,32,64]{0,1,2,3} multiply(%slice.128.3, %broadcast.5391.259), metadata={scheduling_name="multiply.1738.5"}
+  %add.2531.3 = bf16[1,4096,32,64]{0,1,2,3} add(%multiply.1737.3, %multiply.1738.5), metadata={scheduling_name="add.2531.3"}
+  ROOT %concatenate.0.1 = bf16[1,4096,32,128]{0,1,2,3} concatenate(%subtract.65.3, %add.2531.3), dimensions={3}, metadata={scheduling_name="concatenate.0.1"}
+}
+

@@ -1,0 +1,19 @@
+HloModule fused_transpose.97_module, entry_computation_layout={(bf16[32,128,512]{0,1,2}, bf16[512,32,128]{0,1,2})->bf16[4096,512]{0,1}}
+
+ENTRY %fused_transpose.97.clone (param_0.52972: bf16[32,128,512], param_1.60000: bf16[512,32,128]) -> bf16[4096,512] {
+  %param_1.60000 = bf16[512,32,128]{0,1,2} parameter(1), metadata={scheduling_name="param_1.60000"}
+  %constant_20349_322 = bf16[] constant(0.1001)
+  %broadcast.3554.506 = bf16[512,32,128]{0,1,2} broadcast(%constant_20349_322), dimensions={}, metadata={scheduling_name="broadcast.3554.506"}
+  %multiply.316.5 = bf16[512,32,128]{0,1,2} multiply(%param_1.60000, %broadcast.3554.506), metadata={scheduling_name="multiply.316.5"}
+  %param_0.52972 = bf16[32,128,512]{0,1,2} parameter(0), metadata={scheduling_name="param_0.52972"}
+  %bitcast.23254.5 = bf16[4096,512]{0,1} bitcast(%param_0.52972), metadata={scheduling_name="bitcast.23254.5"}
+  %transpose.4462.5 = bf16[512,4096]{0,1} transpose(%bitcast.23254.5), dimensions={1,0}, metadata={scheduling_name="transpose.4462.5"}
+  %bitcast.23255.5 = bf16[512,32,128]{0,1,2} bitcast(%transpose.4462.5), metadata={scheduling_name="bitcast.23255.5"}
+  %constant_20350_259 = bf16[] constant(0.8984)
+  %broadcast.3555.314 = bf16[512,32,128]{0,1,2} broadcast(%constant_20350_259), dimensions={}, metadata={scheduling_name="broadcast.3555.314"}
+  %multiply.317.5 = bf16[512,32,128]{0,1,2} multiply(%bitcast.23255.5, %broadcast.3555.314), metadata={scheduling_name="multiply.317.5"}
+  %add.5310.3 = bf16[512,32,128]{0,1,2} add(%multiply.316.5, %multiply.317.5), metadata={scheduling_name="add.5310.3"}
+  %bitcast.23332.1 = bf16[512,4096]{0,1} bitcast(%add.5310.3), metadata={scheduling_name="bitcast.23332.1"}
+  ROOT %transpose.4501.1 = bf16[4096,512]{0,1} transpose(%bitcast.23332.1), dimensions={1,0}, metadata={scheduling_name="transpose.4501.1"}
+}
+

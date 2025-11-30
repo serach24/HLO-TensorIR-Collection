@@ -1,0 +1,16 @@
+HloModule fused_multiply.96_module, entry_computation_layout={(bf16[4096]{0}, f32[1,4096,1]{0,1,2}, bf16[4096,4096]{0,1})->bf16[1,4096,4096]{0,1,2}}
+
+ENTRY %fused_multiply.96.clone (param_0.25949: bf16[4096], param_1.26295: f32[1,4096,1], param_2.8229: bf16[4096,4096]) -> bf16[1,4096,4096] {
+  %param_2.8229 = bf16[4096,4096]{0,1} parameter(2), metadata={scheduling_name="param_2.8229"}
+  %bitcast.38200.19 = bf16[1,4096,4096]{0,1,2} bitcast(%param_2.8229), metadata={scheduling_name="bitcast.38200.19"}
+  %convert.1394.19 = f32[1,4096,4096]{0,1,2} convert(%bitcast.38200.19), metadata={scheduling_name="convert.1394.19"}
+  %param_1.26295 = f32[1,4096,1]{0,1,2} parameter(1), metadata={scheduling_name="param_1.26295"}
+  %bitcast.1520.11 = f32[4096]{0} bitcast(%param_1.26295), metadata={scheduling_name="bitcast.1520.11"}
+  %broadcast.7194.11 = f32[1,4096,4096]{0,1,2} broadcast(%bitcast.1520.11), dimensions={1}, metadata={scheduling_name="broadcast.7194.11"}
+  %multiply.3148.5 = f32[1,4096,4096]{0,1,2} multiply(%convert.1394.19, %broadcast.7194.11), metadata={scheduling_name="multiply.3148.5"}
+  %convert.1395.3 = bf16[1,4096,4096]{0,1,2} convert(%multiply.3148.5), metadata={scheduling_name="convert.1395.3"}
+  %param_0.25949 = bf16[4096]{0} parameter(0), metadata={scheduling_name="param_0.25949"}
+  %broadcast.6018.1 = bf16[1,4096,4096]{0,1,2} broadcast(%param_0.25949), dimensions={2}, metadata={scheduling_name="broadcast.6018.1"}
+  ROOT %multiply.1047.1 = bf16[1,4096,4096]{0,1,2} multiply(%convert.1395.3, %broadcast.6018.1), metadata={scheduling_name="multiply.1047.1"}
+}
+

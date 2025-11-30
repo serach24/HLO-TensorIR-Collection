@@ -1,0 +1,24 @@
+HloModule fused_multiply.4_module, entry_computation_layout={(f32[16,8192,16]{2,1,0}, f32[1,16,8192,16]{3,2,1,0}, f32[16,8192,16]{2,1,0})->f32[1,16,8192,16]{3,2,1,0}}
+
+ENTRY %fused_multiply.4.clone (param_0.834: f32[16,8192,16], param_1.1080: f32[1,16,8192,16], param_2.636: f32[16,8192,16]) -> f32[1,16,8192,16] {
+  %param_0.834 = f32[16,8192,16]{2,1,0} parameter(0), metadata={scheduling_name="param_0.834"}
+  %bitcast.207.3 = f32[1,16,8192,16]{3,2,1,0} bitcast(%param_0.834), metadata={scheduling_name="bitcast.207.3"}
+  %param_1.1080 = f32[1,16,8192,16]{3,2,1,0} parameter(1), metadata={scheduling_name="param_1.1080"}
+  %param_2.636 = f32[16,8192,16]{2,1,0} parameter(2), metadata={scheduling_name="param_2.636"}
+  %constant_46_5 = f32[] constant(0.0078125)
+  %broadcast.308.3 = f32[16,8192,16]{2,1,0} broadcast(%constant_46_5), dimensions={}, metadata={scheduling_name="broadcast.308.3"}
+  %multiply.208.3 = f32[16,8192,16]{2,1,0} multiply(%param_2.636, %broadcast.308.3), metadata={op_name="jit(train_step)/jit(main)/transpose(jvp(Transformer))/decoder/while/body/checkpoint/rematted_computation/layers/self_attention/key_norm/div" source_file="/opt/maxtext/MaxText/layers/normalizations.py" source_line=42 scheduling_name="multiply.208.3"}
+  %constant_14_5 = f32[] constant(1e-06)
+  %broadcast.401.3 = f32[16,8192,16]{2,1,0} broadcast(%constant_14_5), dimensions={}, metadata={scheduling_name="broadcast.401.3"}
+  %add.61.3 = f32[16,8192,16]{2,1,0} add(%multiply.208.3, %broadcast.401.3), metadata={op_name="jit(train_step)/jit(main)/transpose(jvp(Transformer))/decoder/while/body/checkpoint/rematted_computation/layers/self_attention/key_norm/add" source_file="/opt/maxtext/MaxText/layers/normalizations.py" source_line=43 scheduling_name="add.61.3"}
+  %bitcast.153.6 = f32[1,16,8192,16]{3,2,1,0} bitcast(%add.61.3), metadata={scheduling_name="bitcast.153.6"}
+  %divide.47.5 = f32[1,16,8192,16]{3,2,1,0} divide(%param_1.1080, %bitcast.153.6), metadata={op_name="jit(train_step)/jit(main)/transpose(jvp(Transformer))/decoder/while/body/checkpoint/rematted_computation/layers/self_attention/key_norm/div" source_file="/opt/maxtext/MaxText/layers/normalizations.py" source_line=43 scheduling_name="divide.47.5"}
+  %constant_31_2 = f32[] constant(-0.5)
+  %broadcast.434.3 = f32[1,16,8192,16]{3,2,1,0} broadcast(%constant_31_2), dimensions={}, metadata={scheduling_name="broadcast.434.3"}
+  %multiply.289.3 = f32[1,16,8192,16]{3,2,1,0} multiply(%divide.47.5, %broadcast.434.3), metadata={op_name="jit(train_step)/jit(main)/transpose(jvp(Transformer))/decoder/while/body/checkpoint/rematted_computation/layers/self_attention/key_norm/mul" source_file="/opt/maxtext/MaxText/layers/normalizations.py" source_line=43 scheduling_name="multiply.289.3"}
+  %multiply.290.3 = f32[1,16,8192,16]{3,2,1,0} multiply(%bitcast.207.3, %multiply.289.3), metadata={op_name="jit(train_step)/jit(main)/transpose(jvp(Transformer))/decoder/while/body/checkpoint/layers/self_attention/key_norm/mul" source_file="/opt/maxtext/MaxText/layers/normalizations.py" source_line=43 scheduling_name="multiply.290.3"}
+  %constant_138_1 = f32[] constant(0.015625)
+  %broadcast.436.1 = f32[1,16,8192,16]{3,2,1,0} broadcast(%constant_138_1), dimensions={}, metadata={op_name="jit(train_step)/jit(main)/transpose(jvp(Transformer))/decoder/while/body/checkpoint/layers/self_attention/key_norm/mul" source_file="/opt/maxtext/MaxText/layers/normalizations.py" source_line=42 scheduling_name="broadcast.436.1"}
+  ROOT %multiply.291.1 = f32[1,16,8192,16]{3,2,1,0} multiply(%multiply.290.3, %broadcast.436.1), metadata={op_name="jit(train_step)/jit(main)/transpose(jvp(Transformer))/decoder/while/body/checkpoint/layers/self_attention/key_norm/mul" source_file="/opt/maxtext/MaxText/layers/normalizations.py" source_line=42 scheduling_name="multiply.291.1"}
+}
+

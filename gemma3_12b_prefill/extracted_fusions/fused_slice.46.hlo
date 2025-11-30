@@ -1,0 +1,8 @@
+HloModule fused_slice.46_module, entry_computation_layout={(bf16[2,11,2048]{0,1,2})->bf16[1,1,11,8,256]{0,1,2,3,4}}
+
+ENTRY %fused_slice.46.clone (param_0.1929: bf16[2,11,2048]) -> bf16[1,1,11,8,256] {
+  %param_0.1929 = bf16[2,11,2048]{0,1,2} parameter(0), metadata={scheduling_name="param_0.1929"}
+  %bitcast.5048.2 = bf16[2,1,11,8,256]{0,1,2,3,4} bitcast(%param_0.1929), metadata={op_name="jit(__call__)/jit(main)/Gemma3_12B/layer_1/attn/kv_einsum/BSD,CKDH->CBSKH/dot_general" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="bitcast.5048.2"}
+  ROOT %slice.1202.1 = bf16[1,1,11,8,256]{0,1,2,3,4} slice(%bitcast.5048.2), slice={[1:2], [0:1], [0:11], [0:8], [0:256]}, metadata={op_name="jit(__call__)/jit(main)/Gemma3_12B/layer_1/attn/slice" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="slice.1202.1"}
+}
+

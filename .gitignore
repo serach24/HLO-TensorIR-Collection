@@ -1,0 +1,10 @@
+dump
+profile*
+*input*
+*output*
+benchmark*
+
+tile_ir*
+
+*_bk
+*_backup

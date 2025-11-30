@@ -1,0 +1,71 @@
+HloModule wrapped_concatenate_computation_module, entry_computation_layout={(bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, /*index=5*/bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, /*index=10*/bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, /*index=15*/bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, /*index=20*/bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, /*index=25*/bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, /*index=30*/bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, /*index=35*/bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, /*index=40*/bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, /*index=45*/bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, /*index=50*/bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, /*index=55*/bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, /*index=60*/bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0}, bf16[4096]{0})->bf16[266240]{0}}
+
+ENTRY %wrapped_concatenate_computation.clone (param_0.54041: bf16[4096], param_1.61435: bf16[4096], param_2.33769: bf16[4096], param_3.23571: bf16[4096], param_4.15954: bf16[4096], param_5.12472: bf16[4096], param_6.8611: bf16[4096], param_7.4936: bf16[4096], param_8.3000: bf16[4096], param_9.3130: bf16[4096], param_10.2557: bf16[4096], param_11.1496: bf16[4096], param_12.1050: bf16[4096], param_13.944: bf16[4096], param_14.716: bf16[4096], param_15.408: bf16[4096], param_16.308: bf16[4096], param_17.163: bf16[4096], param_18.59: bf16[4096], param_19.64: bf16[4096], param_20.68: bf16[4096], param_21.64: bf16[4096], param_22.64: bf16[4096], param_23.68: bf16[4096], param_24.64: bf16[4096], param_25.64: bf16[4096], param_26.68: bf16[4096], param_27.63: bf16[4096], param_28.59: bf16[4096], param_29.64: bf16[4096], param_30.68: bf16[4096], param_31.64: bf16[4096], param_32.64: bf16[4096], param_33.68: bf16[4096], param_34.64: bf16[4096], param_35.64: bf16[4096], param_36.68: bf16[4096], param_37.63: bf16[4096], param_38.59: bf16[4096], param_39.64: bf16[4096], param_40.68: bf16[4096], param_41.64: bf16[4096], param_42.60: bf16[4096], param_43.60: bf16[4096], param_44.48: bf16[4096], param_45.48: bf16[4096], param_46.52: bf16[4096], param_47.47: bf16[4096], param_48.47: bf16[4096], param_49.52: bf16[4096], param_50.52: bf16[4096], param_51.48: bf16[4096], param_52.48: bf16[4096], param_53.52: bf16[4096], param_54.48: bf16[4096], param_55.48: bf16[4096], param_56.52: bf16[4096], param_57.47: bf16[4096], param_58.47: bf16[4096], param_59.52: bf16[4096], param_60.52: bf16[4096], param_61.48: bf16[4096], param_62.48: bf16[4096], param_63.52: bf16[4096], param_64.48: bf16[4096]) -> bf16[266240] {
+  %param_0.54041 = bf16[4096]{0} parameter(0), metadata={scheduling_name="param_0.54041"}
+  %param_1.61435 = bf16[4096]{0} parameter(1), metadata={scheduling_name="param_1.61435"}
+  %param_2.33769 = bf16[4096]{0} parameter(2), metadata={scheduling_name="param_2.33769"}
+  %param_3.23571 = bf16[4096]{0} parameter(3), metadata={scheduling_name="param_3.23571"}
+  %param_4.15954 = bf16[4096]{0} parameter(4), metadata={scheduling_name="param_4.15954"}
+  %param_5.12472 = bf16[4096]{0} parameter(5), metadata={scheduling_name="param_5.12472"}
+  %param_6.8611 = bf16[4096]{0} parameter(6), metadata={scheduling_name="param_6.8611"}
+  %param_7.4936 = bf16[4096]{0} parameter(7), metadata={scheduling_name="param_7.4936"}
+  %param_8.3000 = bf16[4096]{0} parameter(8), metadata={scheduling_name="param_8.3000"}
+  %param_9.3130 = bf16[4096]{0} parameter(9), metadata={scheduling_name="param_9.3130"}
+  %param_10.2557 = bf16[4096]{0} parameter(10), metadata={scheduling_name="param_10.2557"}
+  %param_11.1496 = bf16[4096]{0} parameter(11), metadata={scheduling_name="param_11.1496"}
+  %param_12.1050 = bf16[4096]{0} parameter(12), metadata={scheduling_name="param_12.1050"}
+  %param_13.944 = bf16[4096]{0} parameter(13), metadata={scheduling_name="param_13.944"}
+  %param_14.716 = bf16[4096]{0} parameter(14), metadata={scheduling_name="param_14.716"}
+  %param_15.408 = bf16[4096]{0} parameter(15), metadata={scheduling_name="param_15.408"}
+  %param_16.308 = bf16[4096]{0} parameter(16), metadata={scheduling_name="param_16.308"}
+  %param_17.163 = bf16[4096]{0} parameter(17), metadata={scheduling_name="param_17.163"}
+  %param_18.59 = bf16[4096]{0} parameter(18), metadata={scheduling_name="param_18.59"}
+  %param_19.64 = bf16[4096]{0} parameter(19), metadata={scheduling_name="param_19.64"}
+  %param_20.68 = bf16[4096]{0} parameter(20), metadata={scheduling_name="param_20.68"}
+  %param_21.64 = bf16[4096]{0} parameter(21), metadata={scheduling_name="param_21.64"}
+  %param_22.64 = bf16[4096]{0} parameter(22), metadata={scheduling_name="param_22.64"}
+  %param_23.68 = bf16[4096]{0} parameter(23), metadata={scheduling_name="param_23.68"}
+  %param_24.64 = bf16[4096]{0} parameter(24), metadata={scheduling_name="param_24.64"}
+  %param_25.64 = bf16[4096]{0} parameter(25), metadata={scheduling_name="param_25.64"}
+  %param_26.68 = bf16[4096]{0} parameter(26), metadata={scheduling_name="param_26.68"}
+  %param_27.63 = bf16[4096]{0} parameter(27), metadata={scheduling_name="param_27.63"}
+  %param_28.59 = bf16[4096]{0} parameter(28), metadata={scheduling_name="param_28.59"}
+  %param_29.64 = bf16[4096]{0} parameter(29), metadata={scheduling_name="param_29.64"}
+  %param_30.68 = bf16[4096]{0} parameter(30), metadata={scheduling_name="param_30.68"}
+  %param_31.64 = bf16[4096]{0} parameter(31), metadata={scheduling_name="param_31.64"}
+  %param_32.64 = bf16[4096]{0} parameter(32), metadata={scheduling_name="param_32.64"}
+  %param_33.68 = bf16[4096]{0} parameter(33), metadata={scheduling_name="param_33.68"}
+  %param_34.64 = bf16[4096]{0} parameter(34), metadata={scheduling_name="param_34.64"}
+  %param_35.64 = bf16[4096]{0} parameter(35), metadata={scheduling_name="param_35.64"}
+  %param_36.68 = bf16[4096]{0} parameter(36), metadata={scheduling_name="param_36.68"}
+  %param_37.63 = bf16[4096]{0} parameter(37), metadata={scheduling_name="param_37.63"}
+  %param_38.59 = bf16[4096]{0} parameter(38), metadata={scheduling_name="param_38.59"}
+  %param_39.64 = bf16[4096]{0} parameter(39), metadata={scheduling_name="param_39.64"}
+  %param_40.68 = bf16[4096]{0} parameter(40), metadata={scheduling_name="param_40.68"}
+  %param_41.64 = bf16[4096]{0} parameter(41), metadata={scheduling_name="param_41.64"}
+  %param_42.60 = bf16[4096]{0} parameter(42), metadata={scheduling_name="param_42.60"}
+  %param_43.60 = bf16[4096]{0} parameter(43), metadata={scheduling_name="param_43.60"}
+  %param_44.48 = bf16[4096]{0} parameter(44), metadata={scheduling_name="param_44.48"}
+  %param_45.48 = bf16[4096]{0} parameter(45), metadata={scheduling_name="param_45.48"}
+  %param_46.52 = bf16[4096]{0} parameter(46), metadata={scheduling_name="param_46.52"}
+  %param_47.47 = bf16[4096]{0} parameter(47), metadata={scheduling_name="param_47.47"}
+  %param_48.47 = bf16[4096]{0} parameter(48), metadata={scheduling_name="param_48.47"}
+  %param_49.52 = bf16[4096]{0} parameter(49), metadata={scheduling_name="param_49.52"}
+  %param_50.52 = bf16[4096]{0} parameter(50), metadata={scheduling_name="param_50.52"}
+  %param_51.48 = bf16[4096]{0} parameter(51), metadata={scheduling_name="param_51.48"}
+  %param_52.48 = bf16[4096]{0} parameter(52), metadata={scheduling_name="param_52.48"}
+  %param_53.52 = bf16[4096]{0} parameter(53), metadata={scheduling_name="param_53.52"}
+  %param_54.48 = bf16[4096]{0} parameter(54), metadata={scheduling_name="param_54.48"}
+  %param_55.48 = bf16[4096]{0} parameter(55), metadata={scheduling_name="param_55.48"}
+  %param_56.52 = bf16[4096]{0} parameter(56), metadata={scheduling_name="param_56.52"}
+  %param_57.47 = bf16[4096]{0} parameter(57), metadata={scheduling_name="param_57.47"}
+  %param_58.47 = bf16[4096]{0} parameter(58), metadata={scheduling_name="param_58.47"}
+  %param_59.52 = bf16[4096]{0} parameter(59), metadata={scheduling_name="param_59.52"}
+  %param_60.52 = bf16[4096]{0} parameter(60), metadata={scheduling_name="param_60.52"}
+  %param_61.48 = bf16[4096]{0} parameter(61), metadata={scheduling_name="param_61.48"}
+  %param_62.48 = bf16[4096]{0} parameter(62), metadata={scheduling_name="param_62.48"}
+  %param_63.52 = bf16[4096]{0} parameter(63), metadata={scheduling_name="param_63.52"}
+  %param_64.48 = bf16[4096]{0} parameter(64), metadata={scheduling_name="param_64.48"}
+  ROOT %concatenate.439 = bf16[266240]{0} concatenate(%param_0.54041, %param_1.61435, %param_2.33769, %param_3.23571, %param_4.15954, /*index=5*/%param_5.12472, %param_6.8611, %param_7.4936, %param_8.3000, %param_9.3130, /*index=10*/%param_10.2557, %param_11.1496, %param_12.1050, %param_13.944, %param_14.716, /*index=15*/%param_15.408, %param_16.308, %param_17.163, %param_18.59, %param_19.64, /*index=20*/%param_20.68, %param_21.64, %param_22.64, %param_23.68, %param_24.64, /*index=25*/%param_25.64, %param_26.68, %param_27.63, %param_28.59, %param_29.64, /*index=30*/%param_30.68, %param_31.64, %param_32.64, %param_33.68, %param_34.64, /*index=35*/%param_35.64, %param_36.68, %param_37.63, %param_38.59, %param_39.64, /*index=40*/%param_40.68, %param_41.64, %param_42.60, %param_43.60, %param_44.48, /*index=45*/%param_45.48, %param_46.52, %param_47.47, %param_48.47, %param_49.52, /*index=50*/%param_50.52, %param_51.48, %param_52.48, %param_53.52, %param_54.48, /*index=55*/%param_55.48, %param_56.52, %param_57.47, %param_58.47, %param_59.52, /*index=60*/%param_60.52, %param_61.48, %param_62.48, %param_63.52, %param_64.48), dimensions={0}, metadata={scheduling_name="concatenate.439"}
+}
+

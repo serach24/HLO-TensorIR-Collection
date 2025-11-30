@@ -1,0 +1,14 @@
+HloModule fused_and.1_module, entry_computation_layout={(pred[1,4096]{0,1}, s32[], s32[])->pred[1,4096]{0,1}}
+
+ENTRY %fused_and.1.clone (param_0.4855: pred[1,4096], param_1.19859: s32[], param_2.9432: s32[]) -> pred[1,4096] {
+  %param_0.4855 = pred[1,4096]{0,1} parameter(0), metadata={scheduling_name="param_0.4855"}
+  %iota.198.3 = s32[4096]{0} iota(), iota_dimension=0, metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/iota" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="iota.198.3"}
+  %param_1.19859 = s32[] parameter(1), metadata={scheduling_name="param_1.19859"}
+  %param_2.9432 = s32[] parameter(2), metadata={scheduling_name="param_2.9432"}
+  %add.2651.1 = s32[] add(%param_1.19859, %param_2.9432), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/add" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="add.2651.1"}
+  %broadcast.6635.3 = s32[4096]{0} broadcast(%add.2651.1), dimensions={}, metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/lt" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="broadcast.6635.3"}
+  %compare.1403.3 = pred[4096]{0} compare(%iota.198.3, %broadcast.6635.3), direction=LT, metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/lt" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="compare.1403.3"}
+  %bitcast.144.1 = pred[1,4096]{0,1} bitcast(%compare.1403.3), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/lt" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="bitcast.144.1"}
+  ROOT %and.350.1 = pred[1,4096]{0,1} and(%param_0.4855, %bitcast.144.1), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/and" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="and.350.1"}
+}
+

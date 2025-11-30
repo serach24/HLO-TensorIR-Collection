@@ -1,0 +1,23 @@
+HloModule fused_sine_module, entry_computation_layout={(s32[1]{0})->f32[128]{0}}
+
+ENTRY %fused_sine.clone (param_0.20832: s32[1]) -> f32[128] {
+  %param_0.20832 = s32[1]{0} parameter(0), metadata={scheduling_name="param_0.20832"}
+  %convert.4490.4 = f32[1]{0} convert(%param_0.20832), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/attn/convert_element_type" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="convert.4490.4"}
+  %bitcast.156.7 = f32[] bitcast(%convert.4490.4), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/attn/convert_element_type" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="bitcast.156.7"}
+  %broadcast.8297.7 = f32[128]{0} broadcast(%bitcast.156.7), dimensions={}, metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/attn/div" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="broadcast.8297.7"}
+  %constant_1049_2 = f32[] constant(10000)
+  %broadcast.6638.3 = f32[128]{0} broadcast(%constant_1049_2), dimensions={}, metadata={scheduling_name="broadcast.6638.3"}
+  %iota.199.11 = s32[128]{0} iota(), iota_dimension=0, metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/attn/iota" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="iota.199.11"}
+  %constant_1050_3 = s32[] constant(2)
+  %broadcast.6639.11 = s32[128]{0} broadcast(%constant_1050_3), dimensions={}, metadata={scheduling_name="broadcast.6639.11"}
+  %multiply.3877.11 = s32[128]{0} multiply(%iota.199.11, %broadcast.6639.11), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/attn/mul" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="multiply.3877.11"}
+  %convert.2949.11 = f32[128]{0} convert(%multiply.3877.11), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/attn/convert_element_type" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="convert.2949.11"}
+  %constant_1178_99 = f32[] constant(0.00390625)
+  %broadcast.6708.9 = f32[128]{0} broadcast(%constant_1178_99), dimensions={}, metadata={scheduling_name="broadcast.6708.9"}
+  %multiply.5606.9 = f32[128]{0} multiply(%convert.2949.11, %broadcast.6708.9), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/attn/div" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="multiply.5606.9"}
+  %negate.202.7 = f32[128]{0} negate(%multiply.5606.9), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/attn/pow" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="negate.202.7"}
+  %power.288.3 = f32[128]{0} power(%broadcast.6638.3, %negate.202.7), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/attn/pow" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="power.288.3"}
+  %multiply.6696.3 = f32[128]{0} multiply(%broadcast.8297.7, %power.288.3), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/attn/div" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="multiply.6696.3"}
+  ROOT %sine.369.1 = f32[128]{0} sine(%multiply.6696.3), metadata={op_name="jit(_sample_loop)/jit(main)/while/body/jit(_sample_step)/jit(__call__)/Gemma3_12B/layer_0/attn/sin" source_file="/home/penporn/gemma3/flax/run_once_12b.py" source_line=22 scheduling_name="sine.369.1"}
+}
+

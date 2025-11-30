@@ -1,0 +1,46 @@
+
+import torch
+import nv_tensor_ir.tensor_ir_dsl as tensor_ir
+from nv_tensor_ir._mlir.dialects import nv_tensor_ir
+from nv_tensor_ir._mlir import ir
+
+@tensor_ir.kernel
+def generated_kernel(p0: torch.Tensor, output: torch.Tensor):
+    # param_0.1154 -> p0
+    bitcast_464_1 = p0
+    transpose_131_1 = nv_tensor_ir.transpose(output.type, bitcast_464_1, permutation=[1, 0, 2])
+    return transpose_131_1
+
+
+# ============================================================
+# Execution code
+# ============================================================
+
+def run_kernel():
+    """Run the generated TensorIR kernel"""
+    p0_gpu = torch.randn((5376, 62, 32, 128), dtype=torch.float32, device="cuda")
+    output_gpu = torch.zeros((62, 5376, 4096), dtype=torch.float32, device="cuda")
+    
+    # Compile the kernel
+    shader = tensor_ir.compile(
+        generated_kernel,
+        p0_gpu,
+        output=output_gpu,
+        backend="tileIR",
+    )
+    
+    # Create execution plan and run
+    execution_plan = tensor_ir.create_execution_plan(shader, p0_gpu, output_gpu)
+    workspace = tensor_ir.allocate_workspace(execution_plan)
+    tensor_ir.launch_execution_plan(execution_plan, workspace)
+    tensor_ir.deallocate_workspace(workspace)
+    
+    print("Kernel executed successfully!")
+    print(f"Output shape: {output_gpu.shape}")
+    print(f"Output (first 10): {output_gpu.flatten()[:10]}")
+    
+    return output_gpu, shader
+
+
+if __name__ == "__main__":
+    output, shader = run_kernel()

@@ -1,0 +1,29 @@
+HloModule fused_multiply_module, entry_computation_layout={(bf16[131072,21504]{1,0}, bf16[131072,21504]{1,0})->bf16[16,8192,21504]{2,1,0}}
+
+ENTRY %fused_multiply.clone (param_0.52: bf16[131072,21504], param_1.29: bf16[131072,21504]) -> bf16[16,8192,21504] {
+  %param_1.29 = bf16[131072,21504]{1,0} parameter(1), metadata={scheduling_name="param_1.29"}
+  %bitcast.740.6 = bf16[16,8192,21504]{2,1,0} bitcast(%param_1.29), metadata={op_name="jit(train_step)/jit(main)/jvp(Transformer)/decoder/while/body/layers/mlp/wi_0/dot_general" source_file="/opt/maxtext/MaxText/layers/linears.py" source_line=73 scheduling_name="bitcast.740.6"}
+  %multiply.263.3 = bf16[16,8192,21504]{2,1,0} multiply(%bitcast.740.6, %bitcast.740.6), metadata={op_name="jit(train_step)/jit(main)/jvp(Transformer)/decoder/while/body/layers/mlp/integer_pow" source_file="/opt/maxtext/MaxText/layers/linears.py" source_line=254 scheduling_name="multiply.263.3"}
+  %multiply.264.3 = bf16[16,8192,21504]{2,1,0} multiply(%multiply.263.3, %bitcast.740.6), metadata={op_name="jit(train_step)/jit(main)/jvp(Transformer)/decoder/while/body/layers/mlp/integer_pow" source_file="/opt/maxtext/MaxText/layers/linears.py" source_line=254 scheduling_name="multiply.264.3"}
+  %constant_116_1 = bf16[] constant(0.04468)
+  %broadcast.377.1 = bf16[16,8192,21504]{2,1,0} broadcast(%constant_116_1), dimensions={}, metadata={scheduling_name="broadcast.377.1"}
+  %multiply.265.1 = bf16[16,8192,21504]{2,1,0} multiply(%multiply.264.3, %broadcast.377.1), metadata={op_name="jit(train_step)/jit(main)/jvp(Transformer)/decoder/while/body/layers/mlp/mul" source_file="/opt/maxtext/MaxText/layers/linears.py" source_line=254 scheduling_name="multiply.265.1"}
+  %add.55.3 = bf16[16,8192,21504]{2,1,0} add(%bitcast.740.6, %multiply.265.1), metadata={op_name="jit(train_step)/jit(main)/jvp(Transformer)/decoder/while/body/layers/mlp/add" source_file="/opt/maxtext/MaxText/layers/linears.py" source_line=254 scheduling_name="add.55.3"}
+  %constant_118_1 = bf16[] constant(0.7969)
+  %broadcast.378.1 = bf16[16,8192,21504]{2,1,0} broadcast(%constant_118_1), dimensions={}, metadata={scheduling_name="broadcast.378.1"}
+  %multiply.266.1 = bf16[16,8192,21504]{2,1,0} multiply(%add.55.3, %broadcast.378.1), metadata={op_name="jit(train_step)/jit(main)/jvp(Transformer)/decoder/while/body/layers/mlp/mul" source_file="/opt/maxtext/MaxText/layers/linears.py" source_line=254 scheduling_name="multiply.266.1"}
+  %convert.274.11 = f32[16,8192,21504]{2,1,0} convert(%multiply.266.1), metadata={scheduling_name="convert.274.11"}
+  %tanh.2.11 = f32[16,8192,21504]{2,1,0} tanh(%convert.274.11), metadata={op_name="jit(train_step)/jit(main)/jvp(Transformer)/decoder/while/body/layers/mlp/tanh" source_file="/opt/maxtext/MaxText/layers/linears.py" source_line=254 scheduling_name="tanh.2.11"}
+  %convert.275.9 = bf16[16,8192,21504]{2,1,0} convert(%tanh.2.11), metadata={scheduling_name="convert.275.9"}
+  %constant_120_1 = bf16[] constant(1)
+  %broadcast.379.1 = bf16[16,8192,21504]{2,1,0} broadcast(%constant_120_1), dimensions={}, metadata={scheduling_name="broadcast.379.1"}
+  %add.56.7 = bf16[16,8192,21504]{2,1,0} add(%convert.275.9, %broadcast.379.1), metadata={op_name="jit(train_step)/jit(main)/jvp(Transformer)/decoder/while/body/layers/mlp/add" source_file="/opt/maxtext/MaxText/layers/linears.py" source_line=254 scheduling_name="add.56.7"}
+  %constant_122_1 = bf16[] constant(0.5)
+  %broadcast.381.1 = bf16[16,8192,21504]{2,1,0} broadcast(%constant_122_1), dimensions={}, metadata={scheduling_name="broadcast.381.1"}
+  %multiply.267.5 = bf16[16,8192,21504]{2,1,0} multiply(%add.56.7, %broadcast.381.1), metadata={op_name="jit(train_step)/jit(main)/jvp(Transformer)/decoder/while/body/layers/mlp/mul" source_file="/opt/maxtext/MaxText/layers/linears.py" source_line=254 scheduling_name="multiply.267.5"}
+  %multiply.268.3 = bf16[16,8192,21504]{2,1,0} multiply(%bitcast.740.6, %multiply.267.5), metadata={op_name="jit(train_step)/jit(main)/jvp(Transformer)/decoder/while/body/layers/mlp/mul" source_file="/opt/maxtext/MaxText/layers/linears.py" source_line=254 scheduling_name="multiply.268.3"}
+  %param_0.52 = bf16[131072,21504]{1,0} parameter(0), metadata={scheduling_name="param_0.52"}
+  %bitcast.743.1 = bf16[16,8192,21504]{2,1,0} bitcast(%param_0.52), metadata={op_name="jit(train_step)/jit(main)/jvp(Transformer)/decoder/while/body/layers/mlp/wi_1/dot_general" source_file="/opt/maxtext/MaxText/layers/linears.py" source_line=73 scheduling_name="bitcast.743.1"}
+  ROOT %multiply.269.1 = bf16[16,8192,21504]{2,1,0} multiply(%multiply.268.3, %bitcast.743.1), metadata={op_name="jit(train_step)/jit(main)/jvp(Transformer)/decoder/while/body/layers/mlp/mul" source_file="/opt/maxtext/MaxText/layers/linears.py" source_line=258 scheduling_name="multiply.269.1"}
+}
+

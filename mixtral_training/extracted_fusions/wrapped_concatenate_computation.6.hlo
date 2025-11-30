@@ -1,0 +1,13 @@
+HloModule wrapped_concatenate_computation.6_module, entry_computation_layout={(f32[1]{0}, f32[1]{0}, f32[1]{0}, f32[1]{0}, f32[1]{0}, /*index=5*/f32[1]{0}, f32[1]{0})->f32[7]{0}}
+
+ENTRY %wrapped_concatenate_computation.6.clone (param_0.55140: f32[1], param_1.61441: f32[1], param_2.33774: f32[1], param_3.23576: f32[1], param_4.15959: f32[1], param_5.12477: f32[1], param_6.8616: f32[1]) -> f32[7] {
+  %param_0.55140 = f32[1]{0} parameter(0), metadata={scheduling_name="param_0.55140"}
+  %param_1.61441 = f32[1]{0} parameter(1), metadata={scheduling_name="param_1.61441"}
+  %param_2.33774 = f32[1]{0} parameter(2), metadata={scheduling_name="param_2.33774"}
+  %param_3.23576 = f32[1]{0} parameter(3), metadata={scheduling_name="param_3.23576"}
+  %param_4.15959 = f32[1]{0} parameter(4), metadata={scheduling_name="param_4.15959"}
+  %param_5.12477 = f32[1]{0} parameter(5), metadata={scheduling_name="param_5.12477"}
+  %param_6.8616 = f32[1]{0} parameter(6), metadata={scheduling_name="param_6.8616"}
+  ROOT %concatenate.450 = f32[7]{0} concatenate(%param_0.55140, %param_1.61441, %param_2.33774, %param_3.23576, %param_4.15959, /*index=5*/%param_5.12477, %param_6.8616), dimensions={0}, metadata={scheduling_name="concatenate.450"}
+}
+

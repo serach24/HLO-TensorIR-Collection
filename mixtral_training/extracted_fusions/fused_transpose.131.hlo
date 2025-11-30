@@ -1,0 +1,42 @@
+HloModule fused_transpose.131_module, entry_computation_layout={(bf16[512,4096]{0,1}, bf16[], bf16[], f32[], bf16[512,32,128]{0,1,2}, /*index=5*/bf16[32,128,512]{0,1,2}, bf16[512,32,128]{0,1,2})->bf16[512,32,128]{0,1,2}}
+
+ENTRY %fused_transpose.131.clone (param_0.32418: bf16[512,4096], param_1.35732: bf16[], param_2.31397: bf16[], param_3.20455: f32[], param_4.12673: bf16[512,32,128], param_5.8985: bf16[32,128,512], param_6.6647: bf16[512,32,128]) -> bf16[512,32,128] {
+  %param_0.32418 = bf16[512,4096]{0,1} parameter(0), metadata={scheduling_name="param_0.32418"}
+  %bitcast.23253.1 = bf16[512,32,128]{0,1,2} bitcast(%param_0.32418), metadata={scheduling_name="bitcast.23253.1"}
+  %param_1.35732 = bf16[] parameter(1), metadata={scheduling_name="param_1.35732"}
+  %broadcast.3551.68 = bf16[512,32,128]{0,1,2} broadcast(%param_1.35732), dimensions={}, metadata={scheduling_name="broadcast.3551.68"}
+  %param_6.6647 = bf16[512,32,128]{0,1,2} parameter(6), metadata={scheduling_name="param_6.6647"}
+  %constant_20349_323 = bf16[] constant(0.1001)
+  %broadcast.3554.508 = bf16[512,32,128]{0,1,2} broadcast(%constant_20349_323), dimensions={}, metadata={scheduling_name="broadcast.3554.508"}
+  %multiply.316.7 = bf16[512,32,128]{0,1,2} multiply(%param_6.6647, %broadcast.3554.508), metadata={scheduling_name="multiply.316.7"}
+  %param_5.8985 = bf16[32,128,512]{0,1,2} parameter(5), metadata={scheduling_name="param_5.8985"}
+  %bitcast.23254.7 = bf16[4096,512]{0,1} bitcast(%param_5.8985), metadata={scheduling_name="bitcast.23254.7"}
+  %transpose.4462.7 = bf16[512,4096]{0,1} transpose(%bitcast.23254.7), dimensions={1,0}, metadata={scheduling_name="transpose.4462.7"}
+  %bitcast.23255.7 = bf16[512,32,128]{0,1,2} bitcast(%transpose.4462.7), metadata={scheduling_name="bitcast.23255.7"}
+  %constant_20350_164 = bf16[] constant(0.8984)
+  %broadcast.3555.316 = bf16[512,32,128]{0,1,2} broadcast(%constant_20350_164), dimensions={}, metadata={scheduling_name="broadcast.3555.316"}
+  %multiply.317.7 = bf16[512,32,128]{0,1,2} multiply(%bitcast.23255.7, %broadcast.3555.316), metadata={scheduling_name="multiply.317.7"}
+  %add.5310.5 = bf16[512,32,128]{0,1,2} add(%multiply.316.7, %multiply.317.7), metadata={scheduling_name="add.5310.5"}
+  %convert.8570.7 = f32[512,32,128]{0,1,2} convert(%add.5310.5), metadata={scheduling_name="convert.8570.7"}
+  %param_2.31397 = bf16[] parameter(2), metadata={scheduling_name="param_2.31397"}
+  %broadcast.3556.68 = bf16[512,32,128]{0,1,2} broadcast(%param_2.31397), dimensions={}, metadata={scheduling_name="broadcast.3556.68"}
+  %param_4.12673 = bf16[512,32,128]{0,1,2} parameter(4), metadata={scheduling_name="param_4.12673"}
+  %convert.8565.5 = f32[512,32,128]{0,1,2} convert(%param_4.12673), metadata={scheduling_name="convert.8565.5"}
+  %param_3.20455 = f32[] parameter(3), metadata={scheduling_name="param_3.20455"}
+  %broadcast.6127.254 = f32[512,32,128]{0,1,2} broadcast(%param_3.20455), dimensions={}, metadata={scheduling_name="broadcast.6127.254"}
+  %divide.189.5 = f32[512,32,128]{0,1,2} divide(%convert.8565.5, %broadcast.6127.254), metadata={scheduling_name="divide.189.5"}
+  %sqrt.357.3 = f32[512,32,128]{0,1,2} sqrt(%divide.189.5), metadata={scheduling_name="sqrt.357.3"}
+  %convert.8569.3 = bf16[512,32,128]{0,1,2} convert(%sqrt.357.3), metadata={scheduling_name="convert.8569.3"}
+  %constant_20360_164 = bf16[] constant(1.001e-08)
+  %broadcast.3560.196 = bf16[512,32,128]{0,1,2} broadcast(%constant_20360_164), dimensions={}, metadata={scheduling_name="broadcast.3560.196"}
+  %add.5335.5 = bf16[512,32,128]{0,1,2} add(%convert.8569.3, %broadcast.3560.196), metadata={scheduling_name="add.5335.5"}
+  %multiply.321.3 = bf16[512,32,128]{0,1,2} multiply(%broadcast.3556.68, %add.5335.5), metadata={scheduling_name="multiply.321.3"}
+  %convert.8571.9 = f32[512,32,128]{0,1,2} convert(%multiply.321.3), metadata={scheduling_name="convert.8571.9"}
+  %divide.190.9 = f32[512,32,128]{0,1,2} divide(%convert.8570.7, %convert.8571.9), metadata={scheduling_name="divide.190.9"}
+  %convert.8572.7 = bf16[512,32,128]{0,1,2} convert(%divide.190.9), metadata={scheduling_name="convert.8572.7"}
+  %multiply.322.3 = bf16[512,32,128]{0,1,2} multiply(%bitcast.23253.1, %broadcast.3554.508), metadata={scheduling_name="multiply.322.3"}
+  %add.5382.5 = bf16[512,32,128]{0,1,2} add(%convert.8572.7, %multiply.322.3), metadata={scheduling_name="add.5382.5"}
+  %multiply.323.3 = bf16[512,32,128]{0,1,2} multiply(%broadcast.3551.68, %add.5382.5), metadata={scheduling_name="multiply.323.3"}
+  ROOT %add.5385.1 = bf16[512,32,128]{0,1,2} add(%bitcast.23253.1, %multiply.323.3), metadata={scheduling_name="add.5385.1"}
+}
+
